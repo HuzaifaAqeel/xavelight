@@ -15,6 +15,8 @@ export function BookCallButton() {
         buttonHeight={640}
         radius={320}
         background="#FAFCF8"
+        colors={{ base: "#FFFFFF" }}
+        reflection={{ intensity: 0 }}
         advanced={{ vignette: 0 }}
         onClick={() => {
           void navigate({ to: '/book-call' });
