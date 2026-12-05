@@ -21,7 +21,7 @@
  */
 
 @theme inline {
-  --font-sans: "Google Sans", Outfit, sans-serif;
+  --font-sans: "Inter Tight", "Google Sans", Outfit, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
