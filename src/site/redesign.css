@@ -436,8 +436,8 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--hx-paper);color:var(-
 @keyframes hx-float{50%{transform:translateY(-10px)}}
 @media(max-width:900px){.hx-pin-3d{width:120px;height:120px}.hx-pin-card-top{position:static}}
 @media(prefers-reduced-motion:reduce){.hx-pin-3d{animation:none}}
-.hx-footer-brand .hx-brand-symbol{width:96px;height:113px}
-@media(max-width:700px){.hx-footer-brand .hx-brand-symbol{width:72px;height:85px}}
+.hx-footer-brand .hx-brand-symbol{width:120px;height:120px}
+@media(max-width:700px){.hx-footer-brand .hx-brand-symbol{width:88px;height:88px}}
 
 /* Mobile Process (Workflow) fix — must stay AFTER the .hx-pin-cards{height:480px}
    rule above, which otherwise overrides the mobile height:auto and locks the
