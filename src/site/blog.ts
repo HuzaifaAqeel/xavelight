@@ -41,7 +41,7 @@ export const posts: Post[] = [
     slug: 'the-follow-up-gap',
     title: 'The follow-up gap: where good leads go quiet',
     excerpt: 'Most leads aren’t lost to price. They’re lost because nobody followed up at the right time.',
-    category: 'Follow-Up Funnels', readTime: '5 min read', image: funnel, service: 'ai-follow-up-funnels',
+    category: 'Follow-Up Funnels', readTime: '5 min read', image: funnel, service: 'gohighlevel',
     takeaways: ['Speed matters most early on', 'One message is rarely enough', 'Old leads are an untapped list'],
     body: [
       { t: 'p', text: 'A lead fills in your form. You reply once. Then life gets busy and the conversation stops. Weeks later they’ve hired someone else.' },
@@ -63,7 +63,7 @@ export const posts: Post[] = [
     slug: 'is-your-ad-budget-leaking',
     title: '5 signs your ad budget is leaking',
     excerpt: 'Rising costs and quiet phones are symptoms. Here’s where to look before you spend another dollar.',
-    category: 'Performance Marketing', readTime: '6 min read', image: ads, service: 'ad-audit',
+    category: 'Performance Marketing', readTime: '6 min read', image: ads, service: 'performance-marketing',
     takeaways: ['Track leads, not just clicks', 'Broad targeting wastes budget', 'Landing pages matter as much as ads'],
     body: [
       { t: 'p', text: 'Ads can look healthy in a dashboard while your calendar stays empty. These are the most common reasons.' },

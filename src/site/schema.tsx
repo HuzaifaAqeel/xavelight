@@ -36,12 +36,8 @@ export function organizationJsonLd() {
     knowsAbout: [
       "Performance Marketing",
       "AI Voice Agents",
-      "Chatbot Development",
-      "Web Design",
       "Social Media Management",
       "GoHighLevel",
-      "Ad Audit",
-      "AI Follow-Up Funnels",
       "AEO / GEO Optimization",
       "Web Development",
     ],

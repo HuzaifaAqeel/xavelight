@@ -4,19 +4,15 @@ import { CTA } from './Design';
 import { Play, ArrowUpRight } from 'lucide-react';
 import s0 from '@/assets/svc-0.jpg';
 import s1 from '@/assets/svc-1.jpg';
-import s2 from '@/assets/svc-2.jpg';
-import s4 from '@/assets/svc-4.jpg';
-import s6 from '@/assets/svc-6.jpg';
-import sChat from '@/assets/svc-chatbot.jpg';
-import sDesign from '@/assets/svc-webdesign.jpg';
 import sSocial from '@/assets/svc-social.jpg';
+import s4 from '@/assets/svc-4.jpg';
 import sAeo from '@/assets/svc-aeo.jpg';
 import sDev from '@/assets/svc-webdev.jpg';
 import { services } from '../content';
 
 // One photo per service, in service order.
-const photos = [s0, s1, sChat, sDesign, sSocial, s4, s6, s2, sAeo, sDev];
-const COUNT = 10;
+const photos = [s0, s1, sSocial, s4, sAeo, sDev];
+const COUNT = 6;
 const PITCH = 196;
 
 export function roundedQuad(w: number, hl: number, hr: number, H: number, r: number) {
