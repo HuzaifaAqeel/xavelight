@@ -519,3 +519,59 @@ body{font-family:var(--font-body)}
 @keyframes hx-display-in{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .hx-rm h1{animation:hx-display-in .8s var(--hx-ease) both}
 @media (prefers-reduced-motion:reduce){.hx-rm h1{animation:none}}
+
+/* ------------------------------------------------------------------ */
+/* Alloy Accordion service section (ported from Alloy_Accordion.html). */
+/* Same animation, text style, format and CSS behaviour as the file;   */
+/* 10 Xavelight services instead of 5, green theme instead of the     */
+/* file's purple/pink/copper/blue, and the background-colour change   */
+/* is scoped to this section instead of the whole page body. The      */
+/* unit is /14 (open 5 + nine closed at 1) instead of the file's /9.  */
+/* ------------------------------------------------------------------ */
+.hx-service-acc{--xa-bg:#4c6b1d;--strip:#25252b;--dur:.85s;--ease:cubic-bezier(.7,0,.2,1);background-color:var(--xa-bg);background-image:linear-gradient(135deg,rgba(255,255,255,.16),rgba(0,0,0,.32));background-attachment:fixed;transition:background-color .9s ease;font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.hx-service-acc .xa-wrap{padding:20px 30px 41px}
+.hx-service-acc .acc{--u:calc((100cqw - 108px)/14);container-type:inline-size;display:flex;gap:12px;height:calc(100dvh - 61px);min-height:520px}
+.hx-service-acc .item{position:relative;flex:1 1 0;min-width:0;background:var(--strip);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden;cursor:pointer;transition:flex-grow var(--dur) var(--ease)}
+.hx-service-acc .item.open{flex-grow:5;cursor:default}
+.hx-service-acc .num{position:absolute;left:calc(var(--u)/2);top:78px;transform:translateX(-50%);font-size:14px;font-weight:500;letter-spacing:.06em;color:#b4b4bd}
+.hx-service-acc .btn{position:absolute;left:calc(var(--u)/2 - 24px);top:24px;width:48px;height:48px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.hx-service-acc .btn:hover{background:rgba(255,255,255,.1)}
+.hx-service-acc .btn:focus-visible,.hx-service-acc .pin a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hx-service-acc .ic{position:absolute;opacity:0;transition:opacity .3s}
+.hx-service-acc .item:not(.open) .ic-plus,.hx-service-acc .item.open .ic-pause{opacity:1}
+.hx-service-acc .acc.paused .item.open .ic-pause{opacity:0}
+.hx-service-acc .acc.paused .item.open .ic-play{opacity:1}
+.hx-service-acc .xa-ring{position:absolute;left:-2px;top:-2px;width:48px;height:48px;transform:rotate(-90deg);opacity:0}
+.hx-service-acc .xa-ring circle{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:144.5;stroke-dashoffset:144.5}
+.hx-service-acc .item.open .xa-ring{opacity:1}
+.hx-service-acc .item.open .xa-ring circle{animation:xa-fill 6s linear forwards}
+.hx-service-acc .acc.paused .xa-ring circle,.hx-service-acc .acc.hov .xa-ring circle{animation-play-state:paused}
+@container (min-width:1580px){
+  .hx-service-acc .num{left:30px;top:58px;transform:translateY(-50%)}
+  .hx-service-acc .btn{left:calc(var(--u) - 76px);top:34px}
+}
+@keyframes xa-fill{to{stroke-dashoffset:0}}
+.hx-service-acc .ttl{position:absolute;top:18.6%;left:calc(var(--u)/2);transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:clamp(34px,3.6vw,60px);font-weight:500;letter-spacing:-.035em;line-height:1;color:#f5f5f7;white-space:nowrap}
+.hx-service-acc .panel{position:absolute;left:var(--u);top:0;right:0;bottom:0;background:var(--pc);overflow:hidden}
+.hx-service-acc .pin{position:absolute;left:0;bottom:0;width:calc(var(--u)*4);padding:0 36px 56px;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .5s var(--ease)}
+.hx-service-acc .item.open .pin{opacity:1;transform:none;transition:opacity .5s ease .4s,transform .7s var(--ease) .4s}
+.hx-service-acc .pin p{font-size:clamp(15px,1.5vw,24px);line-height:1.55;max-width:600px}
+.hx-service-acc .pin a{display:block;margin-top:32px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);color:var(--ink);text-decoration:none;font-size:clamp(14px,1.25vw,20px)}
+.hx-service-acc .pin a:hover{text-decoration:underline}
+.hx-service-acc .obj{position:absolute;z-index:2;pointer-events:none;width:calc(var(--u)*1.15);left:calc(var(--u)/2);top:calc(100% - 64px);transform:translateX(-50%);transition:left var(--dur) var(--ease),top var(--dur) var(--ease),width var(--dur) var(--ease)}
+.hx-service-acc .item.open .obj{width:calc(var(--u)*2.85);left:calc(var(--u)*3);top:6%}
+.hx-service-acc .obj svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 24px rgba(0,0,0,.28))}
+@media (max-width:760px){
+  .hx-service-acc .xa-wrap{padding:16px 16px 76px}
+  .hx-service-acc .acc{--h:84px;flex-direction:column;height:auto;min-height:0}
+  .hx-service-acc .item{flex:none;height:var(--h);transition:height var(--dur) var(--ease)}
+  .hx-service-acc .item.open{flex-grow:0;height:min(600px,84svh)}
+  .hx-service-acc .num{left:24px;top:42px}
+  .hx-service-acc .btn{left:auto;right:24px;top:18px}
+  .hx-service-acc .ttl{writing-mode:horizontal-tb;transform:translateY(-50%);left:64px;top:42px;font-size:19px}
+  .hx-service-acc .panel{left:0;top:var(--h)}
+  .hx-service-acc .pin{width:100%;padding:0 24px 28px}
+  .hx-service-acc .obj{width:56vw;left:50%;top:104px;opacity:0;transition:opacity .4s ease}
+  .hx-service-acc .item.open .obj{width:56vw;left:50%;top:104px;opacity:1;transition:opacity .6s ease .35s}
+}
+@media (prefers-reduced-motion:reduce){.hx-service-acc *{transition-duration:.01s!important;transition-delay:0s!important}}
