@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
+import { useCms } from '../contexts/CmsContext';
+import { brands as defaultBrands } from '../data';
 
 // Homepage hero, ported from the supplied Xavelight_Hero.html
 // (2026-12-11). Same design, text, cycling words and glossy 3D icons
@@ -46,6 +48,12 @@ const LAYERS = [
 export default function XavelightHero() {
   const rootRef = useRef<HTMLElement>(null);
   const slotsRef = useRef<HTMLSpanElement>(null);
+  const { cms } = useCms();
+  // Brand logos for the scrolling strip, from the CMS Brand Strip
+  // (admin-editable); fall back to the defaults if the list is empty.
+  const brands = cms.brands.length
+    ? cms.brands
+    : defaultBrands.map(([letter, name], i) => ({ id: 'default-' + i, letter, name }));
 
   useEffect(() => {
     const root = rootRef.current;
@@ -136,11 +144,15 @@ export default function XavelightHero() {
       <div className="xh-strip">
         <svg className="xh-notch" viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62 H1062 C1092 62 1098 54 1116 34 C1138 9 1146 1 1178 1 H1440 V62 Z" fill="#FBF6EF" /></svg>
         <div className="xh-hint">↓ Scroll to learn more</div>
-        <div className="xh-sc">
-          <p className="xh-tag">Growth works best<br />when it’s connected</p>
-          <div className="xh-st"><div className="xh-n">6</div><div className="xh-l">Connected growth services</div></div>
-          <div className="xh-st"><div className="xh-n">24/7</div><div className="xh-l">Automated lead follow-up</div></div>
-          <div className="xh-st"><div className="xh-n">1</div><div className="xh-l">Team behind the whole system</div></div>
+        <div className="xh-marquee" aria-label="Brands Xavelight works with">
+          <div className="xh-track">
+            {[...brands, ...brands].map((b, i) => (
+              <span className="xh-brand" key={b.id + '-' + i} aria-hidden={i >= brands.length || undefined}>
+                <span className="xh-brand-mark">{b.letter}</span>
+                <span className="xh-brand-name">{b.name}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
