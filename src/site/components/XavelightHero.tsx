@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button';
 
 // Homepage hero, ported from the supplied Xavelight_Hero.html
 // (2026-12-11). Same design, text, cycling words and glossy 3D icons
@@ -54,7 +55,6 @@ export default function XavelightHero() {
     const W = Array.from(host.querySelectorAll<HTMLElement>('.xh-w'));
     const I = Array.from(host.querySelectorAll<HTMLElement>('.xh-ico'));
     const L = Array.from(root.querySelectorAll<HTMLElement>('.xh-layer'));
-    const cta = root.querySelector<HTMLElement>('.xh-cta');
     const S = 1.75;
     let t = 0;
     let last = 0;
@@ -101,7 +101,6 @@ export default function XavelightHero() {
           lEl.style.transform = reduce ? 'scale(1.08)' : 'translate(' + (Math.sin(tt * .35 + k * 1.7) * 2.2) + '%,' + (Math.cos(tt * .28 + k) * 1.6) + '%) scale(1.08)';
         }
       }
-      if (cta) cta.style.setProperty('--f', String(i === 3 ? ss(l / .3) * (1 - ss((l - (S - .3)) / .3)) : 0));
     };
     const frame = (n: number) => {
       if (!last) last = n;
@@ -129,8 +128,8 @@ export default function XavelightHero() {
           <span className="xh-r" aria-hidden="true">on autopilot.</span>
         </h1>
         <div className="xh-row">
-          <Link className="xh-btn xh-cta" to="/contact">Book a Free Strategy Call</Link>
-          <a className="xh-btn" href="#process">See how it works</a>
+          <Button asChild variant="default" className="hx-button hx-primary"><Link to="/contact">Book a Free Strategy Call</Link></Button>
+          <Button asChild variant="outline" className="hx-button hx-secondary"><a href="#process">See how it works</a></Button>
           <p className="xh-cap">Xavelight builds the complete growth system behind your business:<br />ads, leads, website and follow-up, all working together.</p>
         </div>
       </div>
@@ -142,7 +141,6 @@ export default function XavelightHero() {
           <div className="xh-st"><div className="xh-n">6</div><div className="xh-l">Connected growth services</div></div>
           <div className="xh-st"><div className="xh-n">24/7</div><div className="xh-l">Automated lead follow-up</div></div>
           <div className="xh-st"><div className="xh-n">1</div><div className="xh-l">Team behind the whole system</div></div>
-          <svg className="xh-sp" viewBox="0 0 100 90" aria-hidden="true"><path d="M6 82H94" /><path d="M50 82C50 62 48 46 54 24" /><path d="M50 62C34 62 24 52 22 38C38 38 48 48 50 62Z" /><path d="M52 46C66 44 76 34 78 20C64 22 54 32 52 46Z" /></svg>
         </div>
       </div>
     </section>
