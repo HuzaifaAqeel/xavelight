@@ -106,7 +106,7 @@ export const days: [string, string][] = [
 
 export const faqs = [
   {
-    question: "What exactly does Hexa Systems build?",
+    question: "What exactly does Xavelight build?",
     answer:
       "One system in two steps: performance marketing that brings a steady flow of leads, and AI automation that answers every lead in seconds, follows up, and books the job. Ads bring the leads. AI answers every one of them.",
   },

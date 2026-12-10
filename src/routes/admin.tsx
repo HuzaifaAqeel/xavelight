@@ -4,10 +4,10 @@ import AdminApp from "@/site/admin/AdminApp";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin | Hexa Systems" },
-      { name: "description", content: "Manage Hexa Systems website content." },
-      { property: "og:title", content: "Admin | Hexa Systems" },
-      { property: "og:description", content: "Manage Hexa Systems website content." },
+      { title: "Admin | Xavelight" },
+      { name: "description", content: "Manage Xavelight website content." },
+      { property: "og:title", content: "Admin | Xavelight" },
+      { property: "og:description", content: "Manage Xavelight website content." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

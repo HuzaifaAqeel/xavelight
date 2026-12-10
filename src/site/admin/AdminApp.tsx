@@ -71,7 +71,7 @@ function AuthPage() {
       <div className="ad-auth-card">
         <div className="ad-auth-logo">
           <img src="/logo.png" alt="Logo" />
-          <span>TheHexaSystem</span>
+          <span>Xavelight</span>
         </div>
 
         {mode === "login" ? (
@@ -90,7 +90,7 @@ function AuthPage() {
         ) : (
           <>
             <h1 className="ad-auth-title">Create account</h1>
-            <p className="ad-auth-sub">Join TheHexaSystem platform</p>
+            <p className="ad-auth-sub">Join Xavelight platform</p>
             <form className="ad-form" onSubmit={handleSignup}>
               {error && <div className="ad-error">{error}</div>}
               <div className="ad-field"><label>Full Name</label><input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="John Smith" required /></div>

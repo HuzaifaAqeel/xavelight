@@ -189,20 +189,20 @@ const DEFAULT: CmsData = {
   ],
   about: {
     greeting: "Hello!",
-    text1: "Hexa Systems builds one system for service businesses: performance marketing that brings a steady flow of leads, plus AI automation that answers every lead in seconds, follows up, and books the job.",
+    text1: "Xavelight builds one system for service businesses: performance marketing that brings a steady flow of leads, plus AI automation that answers every lead in seconds, follows up, and books the job.",
     text2: "You do not need more leads. You need to stop losing the ones you have.",
   },
   contactInfo: {
-    email: "hello@thehexasystem.com",
+    email: "hello@xavelight.com",
     phone: "+1 (555) 012-3456",
     location: "Remote-First Global Team",
     responseTime: "Under 24 Hours",
   },
   settings: {
-    siteName: "TheHexaSystem",
+    siteName: "Xavelight",
     tagline: "Intelligent Systems That Transform Your Business",
     accentColor: "#adff35",
-    footerText: "© 2026 THEHEXASYSTEM. ALL RIGHTS RESERVED.",
+    footerText: "© 2026 XAVELIGHT. ALL RIGHTS RESERVED.",
   },
 };
 

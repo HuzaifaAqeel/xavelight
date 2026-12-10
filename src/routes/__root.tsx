@@ -92,10 +92,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hexa Systems" },
+      { title: "Xavelight" },
       { name: "description", content: "Performance marketing plus AI automation for service businesses." },
-      { property: "og:image", content: "https://thehexasystems.com/opengraph.jpg" },
-      { name: "twitter:image", content: "https://thehexasystems.com/opengraph.jpg" },
+      { property: "og:image", content: "https://xavelight.com/opengraph.jpg" },
+      { name: "twitter:image", content: "https://xavelight.com/opengraph.jpg" },
     ],
     links: [
       {

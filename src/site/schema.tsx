@@ -1,4 +1,4 @@
-// JSON-LD helpers for Hexa Systems.
+// JSON-LD helpers for Xavelight.
 // Schema here is tied only to visible, published site content:
 // - Organization/WebSite: name, URL, logo and public contact email from the footer.
 // - Service: the service title and meta description already published for that page.
@@ -9,7 +9,7 @@
 
 import { contactConfig } from './content';
 
-export const SITE_URL = "https://thehexasystems.com";
+export const SITE_URL = "https://xavelight.com";
 export const ORG_ID = `${SITE_URL}/#organization`;
 
 export function JsonLd({ data }: { data: unknown }) {
@@ -26,7 +26,7 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": ORG_ID,
-    name: "Hexa Systems",
+    name: "Xavelight",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo.png`,
     email: contactConfig.email,
@@ -54,7 +54,7 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
-    name: "Hexa Systems",
+    name: "Xavelight",
     publisher: { "@id": ORG_ID },
   };
 }

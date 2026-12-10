@@ -23,7 +23,7 @@ export function InquiryForm({ booking = false }: { booking?: boolean }) {
     const service = String(data.get('service') || '');
     const message = String(data.get('message') || '');
     const body = `Name: ${name}\nEmail: ${email}\nBusiness: ${company || 'Not specified'}\nInterest: ${service}\n\n${message}`;
-    const mailto = `mailto:${contactConfig.email}?subject=${encodeURIComponent(booking ? 'Strategy call request — Hexa Systems' : 'Business inquiry — Hexa Systems')}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:${contactConfig.email}?subject=${encodeURIComponent(booking ? 'Strategy call request — Xavelight' : 'Business inquiry — Xavelight')}&body=${encodeURIComponent(body)}`;
     setStatus('sending');
     setDraft(null);
     setErrorNote('');
@@ -70,13 +70,13 @@ export function InquiryForm({ booking = false }: { booking?: boolean }) {
       <label>{booking ? 'Your business & preferred call times' : 'Tell us a little more'}
         <textarea name="message" rows={5} required minLength={10} maxLength={4000} placeholder={booking ? 'Tell us about your business, your time zone, and a few times that work for you.' : 'Your goals, current challenges, and what you’d like to improve.'} />
       </label>
-      <small>Your message is sent to the Hexa Systems team. If automatic sending is unavailable, you will be offered an email draft instead — nothing is claimed as sent until it really is.</small>
+      <small>Your message is sent to the Xavelight team. If automatic sending is unavailable, you will be offered an email draft instead — nothing is claimed as sent until it really is.</small>
       <Button type="submit" className="hx-button hx-primary" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : `Send ${booking ? 'Call Request' : 'Inquiry'}`}<ArrowUpRight />
       </Button>
       {status === 'sent' && (
         <div className="hx-form-notice" role="status">
-          <p>Sent. Thanks — your message is on its way to the Hexa Systems team, and we will reply to the email address you gave.</p>
+          <p>Sent. Thanks — your message is on its way to the Xavelight team, and we will reply to the email address you gave.</p>
         </div>
       )}
       {status === 'error' && draft && (

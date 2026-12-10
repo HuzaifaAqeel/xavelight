@@ -12,7 +12,7 @@ export const Route = createFileRoute("/blog_/$slug")({
     if (!post) throw notFound();
     return { slug: post.slug, title: post.title, excerpt: post.excerpt };
   },
-  head: ({ loaderData }) => pageMeta(loaderData?.title ?? "Article", loaderData?.excerpt ?? "Insights from Hexa Systems.", loaderData?.slug ? `https://thehexasystems.com/blog/${loaderData.slug}` : undefined),
+  head: ({ loaderData }) => pageMeta(loaderData?.title ?? "Article", loaderData?.excerpt ?? "Insights from Xavelight.", loaderData?.slug ? `https://xavelight.com/blog/${loaderData.slug}` : undefined),
   component: PostPage,
 });
 

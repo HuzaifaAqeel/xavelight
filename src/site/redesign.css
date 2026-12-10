@@ -480,7 +480,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--hx-paper);color:var(-
 /* closest match from the approved list (tightest of the four,       */
 /* weights to 900). Sizes below are the values measured from the     */
 /* reference's rendered page at 1920px (hero ~96-100px, H2s ~56-76px,*/
-/* body ~16-18px), with Derby's blue accent kept as Hexa green.     */
+/* body ~16-18px), with Derby's blue accent kept as Xavelight green.     */
 /* Content, colours, logo and layout are unchanged; only type.       */
 /* ------------------------------------------------------------------ */
 :root{

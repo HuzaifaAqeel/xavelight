@@ -1,5 +1,5 @@
 // Server-side delivery for contact + call-request forms.
-// Sends a styled notification email TO the Hexa inbox (thehexasystems@gmail.com)
+// Sends a styled notification email TO the Xavelight inbox (thehexasystems@gmail.com)
 // via the Resend HTTP API. No other provider is wired in.
 //
 // Required Vercel environment variable (set in the Vercel project dashboard,
@@ -11,8 +11,8 @@
 // Optional:
 //   EMAIL_FROM — the sender Resend is allowed to send from. Default is
 //   Resend's free-tier onboarding address. To send from your own domain,
-//   verify thehexasystems.com in Resend first, then set this to e.g.
-//   "Hexa Systems <hello@thehexasystems.com>". Resend cannot send FROM a
+//   verify xavelight.com in Resend first, then set this to e.g.
+//   "Xavelight <hello@xavelight.com>". Resend cannot send FROM a
 //   Gmail address, so the Gmail inbox is the RECIPIENT, not the sender.
 //   The visitor's address is set as reply-to, so replying answers them.
 //
@@ -72,7 +72,7 @@ export const sendContactRequest = createServerFn({ method: 'POST' }).handler(
     }
 
     const { subject, html, text } = buildNotificationEmail(payload);
-    const from = env('EMAIL_FROM') || 'Hexa Systems <onboarding@resend.dev>';
+    const from = env('EMAIL_FROM') || 'Xavelight <onboarding@resend.dev>';
     const to = contactConfig.email;
 
     let res: Response;

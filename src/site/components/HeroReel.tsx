@@ -24,7 +24,7 @@ export function roundedQuad(w: number, hl: number, hr: number, H: number, r: num
   return `path('M ${r} ${tl + r * (tr - tl) / w} L ${w - r} ${tr - r * (tr - tl) / w} Q ${w} ${tr} ${w} ${tr + r} L ${w} ${br - r} Q ${w} ${br} ${w - r} ${br + r * (bl - br) / w} L ${r} ${bl - r * (bl - br) / w} Q 0 ${bl} 0 ${bl - r} L 0 ${tl + r} Q 0 ${tl} ${r} ${tl + r * (tr - tl) / w} Z')`;
 }
 
-export function ReelBand({ label = 'Hexa Systems services', linked = false }: { label?: string; linked?: boolean }) {
+export function ReelBand({ label = 'Xavelight services', linked = false }: { label?: string; linked?: boolean }) {
   const moved = useRef(0);
   const band = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);

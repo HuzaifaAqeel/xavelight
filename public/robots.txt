@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://thehexasystems.com/sitemap.xml
+Sitemap: https://xavelight.com/sitemap.xml
