@@ -526,11 +526,11 @@ body{font-family:var(--font-body)}
 /* 10 Xavelight services instead of 5, green theme instead of the     */
 /* file's purple/pink/copper/blue, and the background-colour change   */
 /* is scoped to this section instead of the whole page body. The      */
-/* unit is /14 (open 5 + nine closed at 1) instead of the file's /9.  */
+/* unit is /10 (open 5 + five closed at 1) instead of the file's /9.  */
 /* ------------------------------------------------------------------ */
 .hx-service-acc{--xa-bg:#4c6b1d;--strip:#25252b;--dur:.85s;--ease:cubic-bezier(.7,0,.2,1);background-color:var(--xa-bg);background-image:linear-gradient(135deg,rgba(255,255,255,.16),rgba(0,0,0,.32));background-attachment:fixed;transition:background-color .9s ease;font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .hx-service-acc .xa-wrap{padding:20px 30px 41px}
-.hx-service-acc .acc{--u:calc((100cqw - 108px)/14);container-type:inline-size;display:flex;gap:12px;height:calc(100dvh - 61px);min-height:520px}
+.hx-service-acc .acc{--u:calc((100cqw - 60px)/10);container-type:inline-size;display:flex;gap:12px;height:calc(100dvh - 61px);min-height:520px}
 .hx-service-acc .item{position:relative;flex:1 1 0;min-width:0;background:var(--strip);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden;cursor:pointer;transition:flex-grow var(--dur) var(--ease)}
 .hx-service-acc .item.open{flex-grow:5;cursor:default}
 .hx-service-acc .num{position:absolute;left:calc(var(--u)/2);top:78px;transform:translateX(-50%);font-size:14px;font-weight:500;letter-spacing:.06em;color:#b4b4bd}
@@ -546,7 +546,7 @@ body{font-family:var(--font-body)}
 .hx-service-acc .item.open .xa-ring{opacity:1}
 .hx-service-acc .item.open .xa-ring circle{animation:xa-fill 6s linear forwards}
 .hx-service-acc .acc.paused .xa-ring circle,.hx-service-acc .acc.hov .xa-ring circle{animation-play-state:paused}
-@container (min-width:1580px){
+@container (min-width:1300px){
   .hx-service-acc .num{left:30px;top:58px;transform:translateY(-50%)}
   .hx-service-acc .btn{left:calc(var(--u) - 76px);top:34px}
 }
