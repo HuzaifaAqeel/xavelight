@@ -20,7 +20,7 @@ describe('Contact requests', () => {
   });
 
   it('addresses inquiries to the requested Gmail inbox', async () => {
-    expect(contactConfig.email).toBe('thehexasystems@gmail.com');
+    expect(contactConfig.email).toBe('contact@xavelight.com');
     sendMock.mockResolvedValue({ ok: true });
     const { container } = render(<InquiryForm />);
     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Request Test' } });
@@ -43,7 +43,7 @@ describe('Contact requests', () => {
     if (!form) throw new Error('Missing inquiry form');
     fireEvent.submit(form);
     await waitFor(() => expect(screen.getByRole('link', { name: /Open Email Draft/ })).toBeTruthy());
-    expect(screen.getByRole('link', { name: /Open Email Draft/ }).getAttribute('href')).toMatch(/^mailto:thehexasystems@gmail\.com\?/);
+    expect(screen.getByRole('link', { name: /Open Email Draft/ }).getAttribute('href')).toMatch(/^mailto:contact@xavelight\.com\?/);
     expect(screen.getByText(/was not sent automatically/)).toBeTruthy();
   });
 

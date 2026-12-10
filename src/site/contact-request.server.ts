@@ -1,5 +1,5 @@
 // Server-side delivery for contact + call-request forms.
-// Sends a styled notification email TO the Xavelight inbox (thehexasystems@gmail.com)
+// Sends a styled notification email TO the Xavelight inbox (contact@xavelight.com)
 // via the Resend HTTP API. No other provider is wired in.
 //
 // Required Vercel environment variable (set in the Vercel project dashboard,
