@@ -575,3 +575,46 @@ body{font-family:var(--font-body)}
   .hx-service-acc .item.open .obj{width:48vw;left:50%;top:104px;opacity:1;transition:opacity .6s ease .35s}
 }
 @media (prefers-reduced-motion:reduce){.hx-service-acc *{transition-duration:.01s!important;transition-delay:0s!important}}
+/* Xavelight hero (ported from the supplied Xavelight_Hero.html, 2026-12-11). Same design, text, cycling words and glossy 3D icons as the file; the site header is untouched (the file's own nav is not used). --u is the file's rem scale, sized from the hero's own height (viewport minus the site header) so the headline and buttons fit the panel at every viewport height. */
+.hx-xh{--ink:#0D0D0C;--cream:#FBF6EF;--mut:rgba(13,13,12,.56);--u:min(100vw/144,calc((100dvh - 108px)/96));position:relative;height:calc(100dvh - 108px);overflow:hidden;background:#F4EFE4;color:var(--ink);font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:var(--u);-webkit-font-smoothing:antialiased}
+.hx-xh .xh-hero{position:absolute;inset:0 0 25% 0;overflow:hidden;background:#F4EFE4}
+.hx-xh .xh-layer{position:absolute;inset:0;opacity:0;will-change:transform,opacity;background:radial-gradient(ellipse 60% 65% at 86% 76%,rgba(var(--g),.85),transparent 70%),radial-gradient(ellipse 50% 50% at 32% 105%,rgba(var(--g),.5),transparent 72%),linear-gradient(var(--b1),var(--b2))}
+.hx-xh .xh-grain{position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hx-xh .xh-btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--u)*1);height:calc(var(--u)*4.8);padding:0 calc(var(--u)*2.4);border:calc(var(--u)*.14) solid var(--ink);border-radius:calc(var(--u)*.7);color:var(--ink);background:rgba(13,13,12,var(--f,0));font:500 calc(var(--u)*1.8) "Inter Tight",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.hx-xh .xh-btn:hover{background:var(--ink)!important;color:#fff!important}
+.hx-xh .xh-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hx-xh h1.xh-h1{position:absolute;left:calc(var(--u)*11.2);top:calc(var(--u)*19);margin:0;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:calc(var(--u)*13.2);line-height:.86;letter-spacing:-.032em;text-transform:none}
+.hx-xh .xh-r{display:block;height:.86em;white-space:nowrap}
+.hx-xh .xh-r1{position:relative}
+.hx-xh .xh-slot{position:absolute;left:0;top:0;display:flex;align-items:center;height:.86em}
+.hx-xh .xh-ico{width:1.02em;height:1.02em;margin-right:.08em;flex:none;opacity:0}
+.hx-xh .xh-ico svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .05em .06em rgba(0,0,0,.18))}
+.hx-xh .xh-w{opacity:0;will-change:transform,filter,opacity}
+.hx-xh .xh-row{position:absolute;left:11.2em;top:57.8em;display:flex;align-items:center;gap:2em}
+.hx-xh .xh-row .xh-btn{height:calc(var(--u)*5.8);padding:0 calc(var(--u)*2.8);font-size:calc(var(--u)*1.9);border-radius:calc(var(--u)*.8)}
+.hx-xh .xh-cap{margin:0 0 0 calc(var(--u)*1.6);font-size:calc(var(--u)*1.85);line-height:1.4;color:var(--mut)}
+.hx-xh .xh-strip{position:absolute;left:0;right:0;bottom:0;height:25%;background:var(--cream)}
+.hx-xh .xh-notch{position:absolute;left:0;top:-6.1em;width:100%;height:6.2em;display:block}
+.hx-xh .xh-hint{position:absolute;right:calc(var(--u)*6);top:calc(var(--u)*-3.4);font-size:calc(var(--u)*1.5);color:rgba(13,13,12,.42)}
+.hx-xh .xh-sc{position:absolute;left:11.2em;right:11.2em;top:50%;transform:translateY(-44%);display:flex;align-items:center}
+.hx-xh .xh-tag{margin:0 calc(var(--u)*13) 0 0;font-size:calc(var(--u)*2.9);line-height:1.14;font-weight:500;letter-spacing:-.02em}
+.hx-xh .xh-st{margin-right:8em}
+.hx-xh .xh-n{font-size:calc(var(--u)*5.4);font-weight:500;letter-spacing:-.03em;line-height:1}
+.hx-xh .xh-l{margin-top:calc(var(--u)*.9);font-size:calc(var(--u)*1.65);color:var(--mut)}
+.hx-xh .xh-sp{margin-left:auto;width:9.6em;height:auto;stroke:var(--ink);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){
+.hx-xh{height:auto;font-size:16px;--u:16px}
+.hx-xh .xh-hero{position:relative;inset:auto}
+.hx-xh h1.xh-h1{position:relative;left:auto;top:auto;padding:44px 24px 0;font-size:min(11.2vw,64px)}
+.hx-xh .xh-row{position:relative;left:auto;top:auto;flex-wrap:wrap;gap:12px;padding:32px 24px 56px}
+.hx-xh .xh-row .xh-btn{height:52px;padding:0 20px;font-size:16px;border-radius:8px}
+.hx-xh .xh-cap{margin:8px 0 0;font-size:15px;flex-basis:100%}
+.hx-xh .xh-strip{position:relative;height:auto;padding:36px 24px 44px}
+.hx-xh .xh-notch{top:-61px;height:62px}
+.hx-xh .xh-hint{right:24px;top:-32px;font-size:13px}
+.hx-xh .xh-sc{position:relative;left:auto;right:auto;top:auto;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.hx-xh .xh-tag{grid-column:1/-1;margin:0;font-size:24px}
+.hx-xh .xh-st{margin:0}.hx-xh .xh-n{font-size:40px}.hx-xh .xh-l{font-size:14px;margin-top:6px}
+.hx-xh .xh-sp{width:72px;justify-self:end;align-self:end}
+}
+@media (prefers-reduced-motion:reduce){.hx-xh .xh-btn{transition:none}}
