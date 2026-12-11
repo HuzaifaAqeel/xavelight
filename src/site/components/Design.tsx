@@ -53,52 +53,36 @@ export function stepFromProgress(progress: number, count = 6) {
   return Math.min(count - 1, Math.max(0, Math.floor(progress * count)));
 }
 export function Workflow() {
-  const [active, setActive] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
-  const trackRef = useRef<HTMLDivElement>(null);
-  // On mobile the pinned scroll effect is disabled entirely: the section is
-  // a plain vertical list, so no step is ever hidden or skipped by scroll
-  // progress, and nothing can overflow into the next section.
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 900px)');
-    const sync = () => setIsMobile(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-  useEffect(() => {
-    if (isMobile) return;
-    const track = trackRef.current;
-    if (!track) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = track.getBoundingClientRect();
-      const scrollable = rect.height - window.innerHeight;
-      const progress = scrollable > 0 ? -rect.top / scrollable : 0;
-      setActive(stepFromProgress(progress));
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (frame) cancelAnimationFrame(frame); };
-  }, [isMobile]);
   const steps = ['Ad campaign', 'Lead capture', 'AI response', 'Qualification', 'Appointment', 'Reporting'];
   const descriptions = ['Reach prospective customers with focused Meta ad campaigns built around the jobs you want more of.', 'Every ad click lands on a focused page with one clear next step, and every inquiry is captured.', 'AI answers inbound calls and messages right away, so no new lead waits or goes cold.', 'Each inquiry is understood and qualified before it reaches your calendar.', 'Qualified leads book straight into your calendar, with reminders in the same connected workflow.', 'See leads, bookings and revenue together in clear weekly reporting.'];
-  return <section className="hx-workflow hx-pin" ref={trackRef} style={{ ['--hx-steps' as string]: steps.length }}>
-    <div className="hx-pin-stage"><div className="hx-container hx-pin-grid">
-      <div className="hx-pin-copy">
+  return <section className="hx-section hx-folder-process">
+    <div className="hx-container">
+      <div className="hx-heading" data-reveal>
         <Eyebrow>PROCESS</Eyebrow>
         <h2>Not more tools.<br /><em>More connection.</em></h2>
         <p>Your ads shouldn’t end at the click. We connect everything that happens next.</p>
+      </div>
+      <div className="hx-folder-grid">{steps.map((step, i) => (
+        <article key={step} className={`hx-folder-card ${i % 2 === 0 ? 'is-green' : 'is-black'}`} data-reveal>
+          <div className="hx-folder-inner">
+            <div className="hx-folder-media">
+              <img src={step3d[i] ?? st1} alt="" aria-hidden="true" width={816} height={816} loading="lazy" />
+            </div>
+            <div className="hx-folder-panel">
+              <span className="hx-folder-num">0{i + 1}</span>
+              <ArrowUpRight className="hx-folder-arrow" size={20} aria-hidden="true" />
+            </div>
+            <div className="hx-folder-copy">
+              <h3>{step}</h3>
+              <p>{descriptions[i]}</p>
+            </div>
+          </div>
+        </article>
+      ))}</div>
+      <div className="hx-folder-cta" data-reveal>
         <CTA secondary to="/services">See the whole process</CTA>
       </div>
-      <div className="hx-pin-cards">{steps.map((step, i) => { const depth = active - i; return <article key={step} className={`hx-pin-card ${!isMobile && i === active ? 'is-active' : ''} ${!isMobile && i > active ? 'is-next' : ''}`} style={{ ['--depth' as string]: Math.max(0, depth), zIndex: i }} aria-hidden={!isMobile && i > active}>
-        <div className="hx-pin-card-top"><span>STEP 0{i + 1}</span></div><img className="hx-pin-3d" src={step3d[i] ?? st1} alt="" aria-hidden="true" width={816} height={816} loading="lazy" />
-        <h3>{step}</h3><p>{descriptions[i]}</p>
-      </article>; })}</div>
-    </div></div>
+    </div>
   </section>;
 }
 

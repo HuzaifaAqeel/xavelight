@@ -959,3 +959,100 @@ body{font-family:var(--font-body)}
 
 /* Calculator heading accent: greenish on the light section */
 .hx-calculator h2 em.hx-greenish{color:#6BBF2A;font-style:normal}
+
+/* Booking calendar embedded theme (2026-12-12): greenish background
+   matching the booking section, white text with lime shades, no plain
+   white card. */
+.hx-bookcal{
+  background:linear-gradient(150deg,color-mix(in srgb,var(--hx-forest) 88%,var(--hx-lime)),var(--hx-dark) 70%);
+  border:1px solid color-mix(in srgb,var(--hx-lime) 28%,transparent);
+  color:var(--hx-white);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--hx-white) 14%,transparent),0 24px 60px rgba(0,0,0,.35);
+}
+.hx-bookcal-info{background:color-mix(in srgb,var(--hx-white) 5%,transparent);border-right-color:color-mix(in srgb,var(--hx-lime) 20%,transparent)}
+.hx-bookcal-brand{color:var(--hx-lime)}
+.hx-bookcal-info h3{color:var(--hx-white)}
+.hx-bookcal-info ul{color:color-mix(in srgb,var(--hx-white) 78%,transparent)}
+.hx-bookcal-info li svg{color:var(--hx-lime)}
+.hx-bookcal-note{color:color-mix(in srgb,var(--hx-white) 66%,transparent)}
+.hx-bookcal-month-head strong{color:var(--hx-white)}
+.hx-bookcal-month-head button{background:color-mix(in srgb,var(--hx-white) 7%,transparent);border-color:color-mix(in srgb,var(--hx-lime) 30%,transparent);color:var(--hx-lime)}
+.hx-bookcal-weekdays{color:color-mix(in srgb,var(--hx-white) 55%,transparent)}
+.hx-bookcal-grid button{background:color-mix(in srgb,var(--hx-lime) 16%,transparent);color:var(--hx-white)}
+.hx-bookcal-grid button:hover:not(:disabled){background:var(--hx-lime);color:var(--hx-forest)}
+.hx-bookcal-grid button.is-selected{background:var(--hx-lime);color:var(--hx-forest);box-shadow:0 6px 18px color-mix(in srgb,var(--hx-lime) 40%,transparent)}
+.hx-bookcal-grid button:disabled{background:transparent;color:color-mix(in srgb,var(--hx-white) 28%,transparent)}
+.hx-bookcal-loading{color:color-mix(in srgb,var(--hx-white) 66%,transparent)}
+.hx-bookcal-side{border-left-color:color-mix(in srgb,var(--hx-lime) 20%,transparent)}
+.hx-bookcal-slots p{color:var(--hx-white)}
+.hx-bookcal-slots button{background:color-mix(in srgb,var(--hx-white) 6%,transparent);border-color:color-mix(in srgb,var(--hx-lime) 55%,transparent);color:var(--hx-white)}
+.hx-bookcal-slots button:hover{background:var(--hx-lime);color:var(--hx-forest)}
+.hx-bookcal-none{color:color-mix(in srgb,var(--hx-white) 60%,transparent)}
+.hx-bookcal-chosen{color:var(--hx-lime)}
+.hx-bookcal-chosen button{color:color-mix(in srgb,var(--hx-white) 70%,transparent)}
+.hx-bookcal-form label{color:var(--hx-white)}
+.hx-bookcal-form label span{color:color-mix(in srgb,var(--hx-white) 55%,transparent)}
+.hx-bookcal-form input,.hx-bookcal-form textarea{
+  background:color-mix(in srgb,var(--hx-white) 8%,transparent);
+  border-color:color-mix(in srgb,var(--hx-lime) 28%,transparent);
+  color:var(--hx-white);
+}
+.hx-bookcal-form input::placeholder,.hx-bookcal-form textarea::placeholder{color:color-mix(in srgb,var(--hx-white) 45%,transparent)}
+.hx-bookcal-form input:focus,.hx-bookcal-form textarea:focus{outline:2px solid var(--hx-lime);border-color:var(--hx-lime)}
+.hx-bookcal-error{color:#FFB4A8}
+.hx-bookcal-fallback{color:color-mix(in srgb,var(--hx-white) 78%,transparent)}
+.hx-bookcal-fallback a{color:var(--hx-lime)}
+.hx-bookcal--done{color:var(--hx-white)}
+.hx-bookcal--done svg{color:var(--hx-lime)}
+.hx-bookcal--done p{color:color-mix(in srgb,var(--hx-white) 72%,transparent)}
+.hx-book-layout .hx-bookcal{border-color:color-mix(in srgb,var(--hx-lime) 28%,transparent)}
+@media(max-width:900px){
+  .hx-bookcal-info{border-bottom-color:color-mix(in srgb,var(--hx-lime) 20%,transparent)}
+  .hx-bookcal-side{border-top-color:color-mix(in srgb,var(--hx-lime) 20%,transparent)}
+}
+.hx-bookcal .hx-bookcal-brand{color:var(--hx-lime)!important}
+.hx-bookcal .hx-bookcal-note{color:color-mix(in srgb,var(--hx-white) 66%,transparent)!important}
+.hx-bookcal .hx-bookcal-fallback p{color:color-mix(in srgb,var(--hx-white) 78%,transparent)!important}
+.hx-book .hx-book-hint{color:color-mix(in srgb,var(--hx-white) 66%,transparent)!important}
+
+/* Folder process cards (2026-12-12, from cards-folder reference):
+   thick frame, stepped folder tab panel over a media band with the 3D
+   icon, big number in the tab, title and description bottom anchored,
+   panel slides down on hover revealing more of the icon. Alternating
+   greenish and black boxes. */
+.hx-folder-process{background:var(--hx-warm)}
+.hx-folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px;margin:0 auto}
+.hx-folder-card{border-radius:38px;padding:12px;aspect-ratio:3/3.55}
+.hx-folder-card.is-green{background:var(--hx-forest)}
+.hx-folder-card.is-black{background:#050505}
+.hx-folder-inner{position:relative;height:100%;border-radius:28px;overflow:hidden}
+.hx-folder-media{position:absolute;inset:0;display:grid;place-items:start center;padding-top:4%}
+.hx-folder-card.is-green .hx-folder-media{background:linear-gradient(160deg,var(--hx-lime),var(--hx-bright) 55%,#7BCB2E)}
+.hx-folder-card.is-black .hx-folder-media{background:linear-gradient(160deg,#1E4D2B,var(--hx-forest) 60%,var(--hx-dark))}
+.hx-folder-media img{width:62%;height:auto;transition:transform .55s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 18px 28px rgba(0,0,0,.28))}
+.hx-folder-card:hover .hx-folder-media img{transform:scale(1.1)}
+.hx-folder-panel{
+  position:absolute;left:0;right:0;top:21%;bottom:0;
+  clip-path:polygon(0 34px,37% 34px,50% 82px,100% 82px,100% 100%,0 100%);
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.hx-folder-card.is-green .hx-folder-panel{background:linear-gradient(165deg,#175C33,var(--hx-forest) 65%,var(--hx-dark))}
+.hx-folder-card.is-black .hx-folder-panel{background:linear-gradient(165deg,#171A17,#0D0F0D 65%,#050505)}
+.hx-folder-card:hover .hx-folder-panel{transform:translateY(13%)}
+.hx-folder-num{
+  position:absolute;top:52px;left:28px;
+  font-size:58px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--hx-white);
+}
+.hx-folder-card.is-green .hx-folder-num{color:var(--hx-lime)}
+.hx-folder-arrow{position:absolute;top:104px;right:26px;color:var(--hx-white)}
+.hx-folder-card.is-green .hx-folder-arrow{color:var(--hx-lime)}
+.hx-folder-copy{position:absolute;left:28px;right:28px;bottom:30px;z-index:2}
+.hx-folder-copy h3{font-size:22px;font-weight:700;color:var(--hx-white)!important;margin:0 0 8px}
+.hx-folder-copy p{font-size:16px;line-height:1.45;color:color-mix(in srgb,var(--hx-white) 62%,transparent)!important;margin:0}
+.hx-folder-cta{display:flex;justify-content:center;margin-top:40px}
+@media(max-width:1000px){.hx-folder-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .hx-folder-grid{grid-template-columns:1fr;max-width:420px}
+  .hx-folder-card{aspect-ratio:3/3.3}
+}
+@media(hover:none){.hx-folder-card:hover .hx-folder-panel{transform:none}}
