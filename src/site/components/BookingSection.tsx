@@ -12,8 +12,7 @@ export default function BookingSection({ embedded = false }: { embedded?: boolea
         <header className="hx-book-head" data-reveal>
           <p className="hx-book-eyebrow"><span />FREE CONSULTATION<span /></p>
           <h2>Book a <em>Free Strategy Call</em></h2>
-          <p className="hx-book-sub">30 minutes. Zero pressure.</p>
-        </header>
+                  </header>
 
         <div className="hx-book-panel" data-reveal>
           <BookingCalendar />

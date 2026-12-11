@@ -50,8 +50,8 @@ export default function Opportunity() {
       <div className="hx-container">
         <div className="hx-heading" data-reveal>
           <Eyebrow>REVENUE LOSS CALCULATOR</Eyebrow>
-          <h2>How much are missed calls<br /><em>costing your business?</em></h2>
-          <p>Put your own numbers in. See what unanswered calls could be costing you.</p>
+          <h2>Every missed call is<br /><em className="hx-greenish">lost revenue.</em></h2>
+          <p>See exactly how much, in 10 seconds.</p>
         </div>
         <div className="hx-calc-layout">
           <div className="hx-calc-inputs">

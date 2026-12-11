@@ -956,3 +956,6 @@ body{font-family:var(--font-body)}
 .hx-services-showcase .hx-heading p:not(.hx-eyebrow){color:color-mix(in srgb,var(--hx-white) 72%,transparent)}
 .hx-services-showcase .hx-heading .hx-eyebrow{color:var(--hx-lime)!important}
 .hx-services-showcase .hx-carousel-bottom{margin-top:36px}
+
+/* Calculator heading accent: greenish on the light section */
+.hx-calculator h2 em.hx-greenish{color:#6BBF2A;font-style:normal}
