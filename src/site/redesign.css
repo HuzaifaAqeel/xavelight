@@ -885,3 +885,6 @@ body{font-family:var(--font-body)}
 .hx-calc-field-top>label{display:flex;align-items:center;gap:8px}
 .hx-calc-field-top>label svg{color:var(--hx-forest);flex:none}
 @media(max-width:700px){.hx-calc-periods button{padding:9px 12px}}
+
+/* Services heading accent: light greenish site green, not dark forest */
+.hx-services-showcase h2 em.hx-light-green{color:#6BBF2A;font-style:normal}
