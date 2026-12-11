@@ -40,9 +40,9 @@ function LetterLayer({ mode }: { mode: 'initial' | 'hover' }) {
         letterIndex += 1;
         const delay =
           LETTER_COUNT > 1
-            ? ((LETTER_COUNT - 1 - letterIndex) / (LETTER_COUNT - 1)) * 0.3
+            ? ((LETTER_COUNT - 1 - letterIndex) / (LETTER_COUNT - 1)) * 0.22
             : 0;
-        const total = mode === 'hover' ? delay + 0.1 : delay;
+        const total = mode === 'hover' ? delay + 0.06 : delay;
         return (
           <span
             key={i}
