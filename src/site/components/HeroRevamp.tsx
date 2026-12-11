@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, PhoneMissed, Share2, MousePointerClick, RefreshCw, Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
+import iconLeadflow from '@/assets/problem-icon-leadflow.png';
+import iconSocial from '@/assets/problem-icon-social.png';
+import iconFunnel from '@/assets/problem-icon-funnel.png';
+import iconRetention from '@/assets/problem-icon-retention.png';
 import { Button } from '@/components/ui/button';
 import { CTA } from './Design';
 import { useCms } from '../contexts/CmsContext';
@@ -48,7 +52,7 @@ const CARDS = [
     title: 'You run ads, but the leads go cold.',
     support: 'Clicks come in, but slow follow-up lets ready buyers slip away.',
     status: 'Follow-up too slow',
-    Icon: PhoneMissed,
+    img: iconLeadflow,
   },
   {
     badge: 'Social media',
@@ -56,7 +60,7 @@ const CARDS = [
     title: 'Your social pages are active, but nobody buys.',
     support: 'Posts get views and likes, yet few turn into enquiries or sales.',
     status: 'Views, not sales',
-    Icon: Share2,
+    img: iconSocial,
   },
   {
     badge: 'Website funnel',
@@ -64,7 +68,7 @@ const CARDS = [
     title: "Your website looks fine, but it doesn't convert.",
     support: 'Visitors land, look around, and leave without booking or buying.',
     status: 'Weak conversion',
-    Icon: MousePointerClick,
+    img: iconFunnel,
   },
   {
     badge: 'Retention',
@@ -72,7 +76,7 @@ const CARDS = [
     title: 'Customers buy once and disappear.',
     support: 'No follow-up or nurture brings them back for the next purchase.',
     status: 'No repeat purchase',
-    Icon: RefreshCw,
+    img: iconRetention,
   },
 ];
 
@@ -389,7 +393,6 @@ export default function HeroRevamp() {
       <section className="rv-problem" id="problem">
         <div className="rv-wrap">
           <div className="rv-problem-head">
-            <div className="rv-kicker">The problem</div>
             <h2 className="rv-h2">Sound familiar?</h2>
             <p>Four common problems. One disconnected system.</p>
           </div>
@@ -408,11 +411,10 @@ export default function HeroRevamp() {
                   tabIndex={0}
                   role="button"
                   aria-expanded={open}
-                  aria-label={`${c.badge}: ${c.title}`}
+                  aria-label={c.title}
                 >
                   <span className="rv-row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <div className="rv-row-main">
-                    <span className="rv-badge">{c.badge}</span>
                     <h3>{c.title}</h3>
                     <div className="rv-row-body">
                       <div className="rv-row-body-inner">
@@ -421,10 +423,7 @@ export default function HeroRevamp() {
                     </div>
                   </div>
                   <div className="rv-row-visual" aria-hidden="true">
-                    <div className="rv-card-visual">
-                      <span className="rv-card-icon"><c.Icon aria-hidden="true" /></span>
-                      <span className="rv-card-status"><i aria-hidden="true" />{c.status}</span>
-                    </div>
+                    <img className="rv-row-icon3d" src={c.img} alt="" />
                   </div>
                   <span className="rv-row-toggle" aria-hidden="true"><Plus /></span>
                   <span className="rv-row-line" aria-hidden="true" />
