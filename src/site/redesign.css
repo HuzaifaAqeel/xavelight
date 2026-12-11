@@ -943,3 +943,16 @@ body{font-family:var(--font-body)}
   .hx-bookcal-main{grid-template-columns:1fr}
   .hx-bookcal-side{border-left:0;border-top:1px solid var(--hx-border);max-height:none}
 }
+
+/* Services section: dark green throughout, exact site lime accent.
+   The grey/warm band is gone; heading, accordion and the Explore button
+   all sit inside the dark green section (2026-12-12). */
+.hx-services-showcase{
+  background:linear-gradient(180deg,var(--hx-dark),var(--hx-forest) 55%,var(--hx-dark));
+  padding-bottom:70px;
+}
+.hx-services-showcase .hx-heading h2{color:var(--hx-white)}
+.hx-services-showcase h2 em.hx-light-green{color:var(--hx-lime)}
+.hx-services-showcase .hx-heading p:not(.hx-eyebrow){color:color-mix(in srgb,var(--hx-white) 72%,transparent)}
+.hx-services-showcase .hx-heading .hx-eyebrow{color:var(--hx-lime)!important}
+.hx-services-showcase .hx-carousel-bottom{margin-top:36px}
