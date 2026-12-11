@@ -37,7 +37,7 @@ export function organizationJsonLd() {
       "Performance Marketing",
       "AI Voice Agents",
       "Social Media Management",
-      "GoHighLevel",
+      "GoHighLevel & n8n",
       "AEO / GEO Optimization",
       "Web Development",
     ],
