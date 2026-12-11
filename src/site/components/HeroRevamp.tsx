@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { ArrowRight, PhoneMissed, Share2, MousePointerClick, RefreshCw } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, PhoneMissed, Share2, MousePointerClick, RefreshCw, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CTA } from './Design';
 import { useCms } from '../contexts/CmsContext';
@@ -153,6 +153,7 @@ export default function HeroRevamp() {
     : defaultBrands.map(([letter, name], i) => ({ id: 'default-' + i, letter, name }));
   const stars = useMemo(makeStars, []);
   const rotatorRef = useRef<HTMLSpanElement>(null);
+  const [openRow, setOpenRow] = useState(0);
   const planetRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -392,20 +393,44 @@ export default function HeroRevamp() {
             <h2 className="rv-h2">Sound familiar?</h2>
             <p>Four common problems. One disconnected system.</p>
           </div>
-          <div className="rv-slots">
-            {CARDS.map((c) => (
-              <article className="rv-problem-card" key={c.num}>
-                <div className="rv-card-visual">
-                  <span className="rv-card-icon"><c.Icon aria-hidden="true" /></span>
-                  <span className="rv-card-status"><i aria-hidden="true" />{c.status}</span>
-                </div>
-                <div className="rv-card-copy">
-                  <div className="rv-card-meta"><span className="rv-badge">{c.badge}</span><span>{c.num}</span></div>
-                  <h3>{c.title}</h3>
-                  <p>{c.support}</p>
-                </div>
-              </article>
-            ))}
+          <div className="rv-list">
+            {CARDS.map((c, i) => {
+              const open = openRow === i;
+              return (
+                <article
+                  key={c.num}
+                  className={open ? 'rv-row is-open' : 'rv-row'}
+                  onMouseEnter={() => {
+                    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setOpenRow(i);
+                  }}
+                  onClick={() => setOpenRow(i)}
+                  onFocus={() => setOpenRow(i)}
+                  tabIndex={0}
+                  role="button"
+                  aria-expanded={open}
+                  aria-label={`${c.badge}: ${c.title}`}
+                >
+                  <span className="rv-row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="rv-row-main">
+                    <span className="rv-badge">{c.badge}</span>
+                    <h3>{c.title}</h3>
+                    <div className="rv-row-body">
+                      <div className="rv-row-body-inner">
+                        <p>{c.support}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="rv-row-visual" aria-hidden="true">
+                    <div className="rv-card-visual">
+                      <span className="rv-card-icon"><c.Icon aria-hidden="true" /></span>
+                      <span className="rv-card-status"><i aria-hidden="true" />{c.status}</span>
+                    </div>
+                  </div>
+                  <span className="rv-row-toggle" aria-hidden="true"><Plus /></span>
+                  <span className="rv-row-line" aria-hidden="true" />
+                </article>
+              );
+            })}
           </div>
           <p className="rv-closing">The problem isn&rsquo;t effort. It&rsquo;s that none of these pieces are connected. <strong className="rv-fix">We fix that.</strong></p>
         </div>
