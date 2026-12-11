@@ -587,7 +587,49 @@ body{font-family:var(--font-body)}
 }
 .hx-header .hx-brand-symbol{width:50px;height:50px}
 .hx-header .hx-nav-links a{font-size:16.5px}
-.hx-header .hx-book-call-btn{width:224px;height:54px}
+.hx-dotted-btn{display:inline-flex;text-decoration:none;cursor:pointer}
+.hx-dotted-surface{
+  position:relative;display:flex;align-items:center;height:48px;
+  padding:6px 24px 6px 58px;border-radius:32px;background:#fff;overflow:hidden;
+  transition:padding .35s cubic-bezier(.45,0,.55,1);
+}
+.hx-dotted-btn:hover .hx-dotted-surface,.hx-dotted-btn:focus-visible .hx-dotted-surface{padding:6px 58px 6px 24px}
+.hx-dotted-label{
+  position:relative;display:inline-block;height:36px;color:rgb(15,15,16);
+  font-family:"Manrope","Manrope Placeholder",sans-serif;font-size:17px;font-weight:800;
+  line-height:.8em;letter-spacing:0;text-transform:uppercase;white-space:nowrap;
+}
+.hx-dotted-label-sizer{visibility:hidden;display:inline-flex;align-items:center;height:36px;pointer-events:none}
+.hx-dotted-letters{position:absolute;inset:0;display:inline-flex;align-items:center;pointer-events:none}
+.hx-dotted-letter{display:inline-block;white-space:pre;will-change:transform,opacity;transition:transform .2s ease-out,opacity .2s ease-out}
+.hx-dotted-space{display:inline-block;width:.28em}
+.hx-dotted-letters--hover .hx-dotted-letter{opacity:0;transform:translateY(60%)}
+.hx-dotted-btn:hover .hx-dotted-letters--initial .hx-dotted-letter,
+.hx-dotted-btn:focus-visible .hx-dotted-letters--initial .hx-dotted-letter{opacity:0;transform:translateY(-60%)}
+.hx-dotted-btn:hover .hx-dotted-letters--hover .hx-dotted-letter,
+.hx-dotted-btn:focus-visible .hx-dotted-letters--hover .hx-dotted-letter{opacity:1;transform:translateY(0)}
+.hx-dotted-icon{
+  position:absolute;top:6px;width:36px;height:36px;border-radius:100%;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:opacity .35s cubic-bezier(.45,0,.55,1),transform .35s cubic-bezier(.45,0,.55,1);
+}
+.hx-dotted-icon--start{left:6px;background:rgb(15,15,16);opacity:1;transform:scale(1)}
+.hx-dotted-icon--hover{right:6px;background:rgb(212,255,58);opacity:0;transform:scale(.35);transition-delay:.08s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.hx-dotted-btn:hover .hx-dotted-icon--start,.hx-dotted-btn:focus-visible .hx-dotted-icon--start{opacity:0;transform:scale(.35)}
+.hx-dotted-btn:hover .hx-dotted-icon--hover,.hx-dotted-btn:focus-visible .hx-dotted-icon--hover{opacity:1;transform:scale(1)}
+.hx-dotted-arrow{position:relative;width:36px;height:36px;flex:none}
+.hx-dotted-arrow--upright{transform:rotate(-45deg)}
+.hx-dotted-arrow i{
+  position:absolute;width:3px;height:3px;border-radius:100%;
+  animation:hx-dotted-pulse 4160ms linear infinite;
+}
+.hx-dotted-icon--start .hx-dotted-arrow i{background:#fff}
+.hx-dotted-icon--hover .hx-dotted-arrow i{background:rgb(15,15,16)}
+@keyframes hx-dotted-pulse{0%{opacity:1}6.73%{opacity:.32}14.42%{opacity:1}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .hx-dotted-surface,.hx-dotted-icon,.hx-dotted-letter{transition:none}
+  .hx-dotted-arrow i{animation:none}
+}
 @media(max-width:700px){
   .hx-header{height:64px}
   .hx-header .hx-brand-symbol{width:44px;height:44px}
