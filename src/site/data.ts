@@ -4,9 +4,7 @@
 // (Slack Agent, YouTube Trend Finder, ...) rather than companies, and
 // TheHexaSystem is his own agency, so neither is listed here.
 export const brands: [string, string][] = [
-  ["P", "Pathfinder AI"],
   ["W", "Wizards Detailing"],
-  ["A", "AURA"],
   ["C", "Club X"],
   ["D", "DishLens"],
   ["T", "Triminage"],
@@ -17,7 +15,6 @@ export const brands: [string, string][] = [
   ["H", "HaloHouse"],
   ["B", "Buzful"],
   ["A", "AA Recovery and Transport"],
-  ["A", "Assignment Maker Pro"],
   ["C", "Celestial Spring Real Estate"],
   ["G", "Gemuro"],
   ["P", "Pure Joy"],

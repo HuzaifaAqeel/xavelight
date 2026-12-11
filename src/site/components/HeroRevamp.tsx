@@ -23,7 +23,6 @@ const LOGOS: Record<string, string> = {
   HaloHouse: '/brand-logos/halohouse.png',
   Buzful: '/brand-logos/buzful.png',
   'AA Recovery and Transport': '/brand-logos/aa-recovery-and-transport.png',
-  'Assignment Maker Pro': '/brand-logos/assignment-maker-pro.png',
   'Celestial Spring Real Estate': '/brand-logos/celestial-spring-real-estate.png',
   Gemuro: '/brand-logos/gemuro.png',
   'Pure Joy': '/brand-logos/pure-joy.png',
@@ -34,6 +33,16 @@ const LOGOS: Record<string, string> = {
   'Lifetime Family Dental': '/brand-logos/lifetime-family-dental.png',
   'Vision Express Eye Clinic': '/brand-logos/vision-express.png',
 };
+
+// Logos that already contain the company's full name: show the logo
+// only, with no name text beside it.
+const LOGO_ONLY = new Set([
+  'Buzful',
+  'Social Directions Agency',
+  'HaloHouse',
+  'AA Recovery and Transport',
+  'Gemuro',
+]);
 
 // The four problem cards. They start scattered in the hero orb and fly
 // into the problem section slots as the visitor scrolls.
@@ -237,11 +246,15 @@ export default function HeroRevamp() {
                   {brands.map((b) => (
                     <span className="rv-logo-item" key={b.id}>
                       {LOGOS[b.name] ? (
-                        <img className="rv-logo-img" src={LOGOS[b.name]} alt="" />
+                        <img
+                          className={LOGO_ONLY.has(b.name) ? 'rv-logo-img rv-logo-img-only' : 'rv-logo-img'}
+                          src={LOGOS[b.name]}
+                          alt={LOGO_ONLY.has(b.name) ? b.name : ''}
+                        />
                       ) : (
                         <span className="rv-logo-mono" aria-hidden="true">{b.letter}</span>
                       )}
-                      <span className="rv-logo-name">{b.name}</span>
+                      {!LOGO_ONLY.has(b.name) && <span className="rv-logo-name">{b.name}</span>}
                     </span>
                   ))}
                 </div>

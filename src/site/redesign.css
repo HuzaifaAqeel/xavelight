@@ -627,6 +627,7 @@ body{font-family:var(--font-body)}
 .hx-revamp .rv-logo-group{display:flex;align-items:center;gap:44px;padding-right:44px}
 .hx-revamp .rv-logo-item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 .hx-revamp .rv-logo-img{height:26px;width:auto;max-width:110px;object-fit:contain;opacity:.82}
+.hx-revamp .rv-logo-img-only{height:34px;max-width:170px;opacity:.9}
 .hx-revamp .rv-logo-mono{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--hx-forest);color:var(--hx-lime);font-size:13px;font-weight:800;flex:none}
 .hx-revamp .rv-logo-name{color:color-mix(in srgb,var(--hx-ink) 78%,transparent);font-size:17px;font-weight:700;letter-spacing:-.02em}
 @keyframes rv-marquee{to{transform:translateX(-50%)}}
@@ -706,6 +707,7 @@ body{font-family:var(--font-body)}
   .hx-revamp .rv-logo-group{gap:28px;padding-right:28px}
   .hx-revamp .rv-logo-name{font-size:16px}
   .hx-revamp .rv-logo-img{height:23px}
+  .hx-revamp .rv-logo-img-only{height:30px;max-width:150px}
   .hx-revamp .rv-problem .rv-wrap{padding:60px 16px 80px}
   .hx-revamp .rv-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:650px;margin:auto}
   .hx-revamp .rv-problem-head p{font-size:15px}
