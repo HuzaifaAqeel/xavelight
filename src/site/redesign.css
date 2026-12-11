@@ -671,7 +671,7 @@ body{font-family:var(--font-body)}
 .hx-revamp .rv-h1-line{display:block;white-space:nowrap}
 .hx-revamp .rv-rotator{
   display:inline-block;position:relative;height:1.02em;width:4.65em;
-  overflow:hidden;vertical-align:top;text-align:right;color:var(--hx-lime);
+  overflow:hidden;vertical-align:top;text-align:right;color:var(--hx-lime);margin-right:.14em;
 }
 .hx-revamp .rv-rotator span{position:absolute;right:0;top:0;opacity:0;transform:translateY(112%);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s;white-space:nowrap;text-shadow:none;background:none}
 .hx-revamp .rv-rotator span.active{opacity:1;transform:translateY(0)}
