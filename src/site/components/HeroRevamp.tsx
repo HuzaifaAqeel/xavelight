@@ -156,24 +156,16 @@ export default function HeroRevamp() {
   const planetRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Headline word rotator. The rotator box animates to each word's own
-  // width so the gap before "more customers," stays natural for short
-  // words like Retain and Scale as well as Attract and Convert.
+  // Headline word rotator. The slot is fixed width and the word is
+  // right-aligned in it, so "more customers," never moves and the gap
+  // between the rotating word and it stays the same for every word.
   useEffect(() => {
     const rotator = rotatorRef.current;
     if (!rotator) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const words = Array.from(rotator.children) as HTMLElement[];
     if (words.length < 2) return;
     let word = 0;
-    const fit = () => {
-      rotator.style.width = `${words[word].offsetWidth}px`;
-    };
-    fit();
-    if (document.fonts?.ready) document.fonts.ready.then(fit);
-    window.addEventListener('resize', fit);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return () => window.removeEventListener('resize', fit);
-    }
     const outTimers: number[] = [];
     const timer = window.setInterval(() => {
       const old = words[word];
@@ -181,13 +173,11 @@ export default function HeroRevamp() {
       old.classList.add('out');
       word = (word + 1) % words.length;
       words[word].classList.add('active');
-      fit();
       outTimers.push(window.setTimeout(() => old.classList.remove('out'), 680));
     }, 2700);
     return () => {
       window.clearInterval(timer);
       outTimers.forEach((t) => window.clearTimeout(t));
-      window.removeEventListener('resize', fit);
     };
   }, []);
 

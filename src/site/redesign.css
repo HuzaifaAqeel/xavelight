@@ -593,6 +593,20 @@ body{font-family:var(--font-body)}
   .hx-header .hx-brand-symbol{width:44px;height:44px}
 }
 
+/* Homepage header embedded in the hero: very low opacity glass, white text */
+.hx-site:has(.rv-hero) .hx-header{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.hx-site:has(.rv-hero) .hx-nav-links a{color:rgba(248,250,246,.82)}
+.hx-site:has(.rv-hero) .hx-nav-links a:hover{color:var(--hx-lime)}
+.hx-site:has(.rv-hero) .hx-nav-links a.active{color:#fff}
+.hx-site:has(.rv-hero) .hx-menu-button{color:#fff}
+@media(max-width:900px){
+  .hx-site:has(.rv-hero) .hx-nav-links{background:rgba(8,16,11,.94);border-color:rgba(255,255,255,.16)}
+}
+
 /* Homepage top: cinematic Earth hero (supplied design, WebGL planet
    and stars) pulled up behind the floating header so it is embedded
    in the page, a dark client logo marquee in the same movement, then
@@ -656,11 +670,10 @@ body{font-family:var(--font-body)}
 }
 .hx-revamp .rv-h1-line{display:block;white-space:nowrap}
 .hx-revamp .rv-rotator{
-  display:inline-block;position:relative;height:1.02em;width:4.38em;
-  overflow:hidden;vertical-align:top;text-align:left;color:var(--hx-lime);
-  transition:width .65s cubic-bezier(.22,1,.36,1);
+  display:inline-block;position:relative;height:1.02em;width:4.65em;
+  overflow:hidden;vertical-align:top;text-align:right;color:var(--hx-lime);
 }
-.hx-revamp .rv-rotator span{position:absolute;left:0;top:0;opacity:0;transform:translateY(112%);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s;white-space:nowrap;text-shadow:none;background:none}
+.hx-revamp .rv-rotator span{position:absolute;right:0;top:0;opacity:0;transform:translateY(112%);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s;white-space:nowrap;text-shadow:none;background:none}
 .hx-revamp .rv-rotator span.active{opacity:1;transform:translateY(0)}
 .hx-revamp .rv-rotator span.out{opacity:0;transform:translateY(-110%)}
 .hx-revamp .rv-lead{
@@ -790,6 +803,6 @@ body{font-family:var(--font-body)}
 @media (prefers-reduced-motion:reduce){
   .hx-revamp .rv-track{animation:none}
   .hx-revamp .rv-star{animation:none}
-  .hx-revamp .rv-rotator,.hx-revamp .rv-rotator span{transition:none}
+  .hx-revamp .rv-rotator span{transition:none}
   .hx-revamp .rv-hero-copy{animation:none}
 }
