@@ -21,7 +21,7 @@ export const brands: [string, string][] = [
   ["E", "Endura Paint"],
   ["G", "Guardian NorthWest"],
   ["T", "Texas Tulsa Connection"],
-  ["A", "Access Medical and Health Clinic"],
+  ["A", "Access Medical"],
   ["L", "Lifetime Family Dental"],
   ["V", "Vision Express Eye Clinic"],
 ];

@@ -14,7 +14,7 @@ export function BookCallButton() {
         buttonWidth={2933}
         buttonHeight={640}
         radius={320}
-        background="#FAFCF8"
+        background="transparent"
         colors={{ base: "#FFFFFF" }}
         reflection={{ intensity: 0 }}
         advanced={{ vignette: 0, depth: 5, gloss: 0 }}

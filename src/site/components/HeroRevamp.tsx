@@ -26,7 +26,7 @@ const LOGOS: Record<string, string> = {
   'Endura Paint': '/brand-logos-light/endura-paint.png',
   'Guardian NorthWest': '/brand-logos-light/guardian-northwest.png',
   'Texas Tulsa Connection': '/brand-logos-light/texas-tulsa-connection.png',
-  'Access Medical and Health Clinic': '/brand-logos-light/access-medical.png',
+  'Access Medical': '/brand-logos-light/access-medical.png',
   'Lifetime Family Dental': '/brand-logos-light/lifetime-family-dental.png',
   'Vision Express Eye Clinic': '/brand-logos-light/vision-express.png',
 };
@@ -156,14 +156,24 @@ export default function HeroRevamp() {
   const planetRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Headline word rotator.
+  // Headline word rotator. The rotator box animates to each word's own
+  // width so the gap before "more customers," stays natural for short
+  // words like Retain and Scale as well as Attract and Convert.
   useEffect(() => {
     const rotator = rotatorRef.current;
     if (!rotator) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const words = Array.from(rotator.children) as HTMLElement[];
     if (words.length < 2) return;
     let word = 0;
+    const fit = () => {
+      rotator.style.width = `${words[word].offsetWidth}px`;
+    };
+    fit();
+    if (document.fonts?.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return () => window.removeEventListener('resize', fit);
+    }
     const outTimers: number[] = [];
     const timer = window.setInterval(() => {
       const old = words[word];
@@ -171,11 +181,13 @@ export default function HeroRevamp() {
       old.classList.add('out');
       word = (word + 1) % words.length;
       words[word].classList.add('active');
+      fit();
       outTimers.push(window.setTimeout(() => old.classList.remove('out'), 680));
     }, 2700);
     return () => {
       window.clearInterval(timer);
       outTimers.forEach((t) => window.clearTimeout(t));
+      window.removeEventListener('resize', fit);
     };
   }, []);
 
@@ -360,7 +372,6 @@ export default function HeroRevamp() {
         </div>
       </section>
       <section className="rv-logos">
-        <p className="rv-logo-label"><b>Client work</b> Companies and brands from the Xavelight portfolio.</p>
         <div className="rv-marquee" aria-label="Companies and brands Xavelight has worked with">
           <div className="rv-track">
             {[0, 1].map((copy) => (
@@ -369,7 +380,7 @@ export default function HeroRevamp() {
                   <span className="rv-logo-item" key={b.id}>
                     {LOGOS[b.name] ? (
                       <img
-                        className="rv-logo-img"
+                        className={LOGO_ONLY.has(b.name) ? 'rv-logo-img rv-logo-img-only' : 'rv-logo-img'}
                         src={LOGOS[b.name]}
                         alt={LOGO_ONLY.has(b.name) ? b.name : ''}
                       />
