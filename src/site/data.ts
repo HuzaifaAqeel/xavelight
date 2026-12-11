@@ -1,12 +1,33 @@
+// Company names from Huzaifa's portfolio (huzaifa.site): the client
+// brands in the Web Development and WordPress folders, plus the clinic
+// names in the GoHighLevel folder. The AI folder is project/tool names
+// (Slack Agent, YouTube Trend Finder, ...) rather than companies, and
+// TheHexaSystem is his own agency, so neither is listed here.
 export const brands: [string, string][] = [
-  ["V", "Vortex"],
-  ["N", "Nimbus"],
-  ["P", "Prysma"],
-  ["C", "Cirrus"],
-  ["K", "Kynder"],
-  ["H", "Halcyn"],
-  ["A", "Axoniq"],
-  ["S", "Syntek"],
+  ["P", "Pathfinder AI"],
+  ["W", "Wizards Detailing"],
+  ["A", "AURA"],
+  ["C", "Club X"],
+  ["D", "DishLens"],
+  ["T", "Triminage"],
+  ["S", "Social Directions Agency"],
+  ["R", "Recovery Buddy"],
+  ["R", "Rafold"],
+  ["R", "Ripped Grandpa"],
+  ["H", "HaloHouse"],
+  ["B", "Buzful"],
+  ["A", "AA Recovery and Transport"],
+  ["A", "Assignment Maker Pro"],
+  ["C", "Celestial Spring Real Estate"],
+  ["G", "Gemuro"],
+  ["P", "Pure Joy"],
+  ["A", "APK Shop"],
+  ["E", "Endura Paint"],
+  ["G", "Guardian NorthWest"],
+  ["T", "Texas Tulsa Connection"],
+  ["A", "Access Medical and Health Clinic"],
+  ["L", "Lifetime Family Dental"],
+  ["V", "Vision Express Eye Clinic"],
 ];
 
 export const capabilities = [
