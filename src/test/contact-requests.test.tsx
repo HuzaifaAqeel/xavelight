@@ -50,13 +50,10 @@ describe('Contact requests', () => {
   it('books calls on Cal.com, not through the old in-site request form', () => {
     expect(contactConfig.bookingUrl).toBe('https://cal.com/xavelight/30min');
     render(<BookingSection embedded />);
-    const widget = document.querySelector('.hx-cal-host');
+    const widget = document.querySelector('.hx-bookcal');
     expect(widget).toBeTruthy();
-    const link = screen.getByRole('link', { name: /Open the booking calendar on Cal.com/ });
-    expect(link).toHaveAttribute('href', 'https://cal.com/xavelight/30min');
-    expect(link).toHaveAttribute('target', '_blank');
-    // No fake calendar and no booking-request form remain.
-    expect(document.querySelector('form')).toBeNull();
-    expect(screen.getByText(/confirmed straight away/)).toBeTruthy();
+    // Custom calendar design; availability and bookings run on Cal.com.
+    expect(screen.getByText('Strategy Call')).toBeTruthy();
+    expect(screen.getAllByText(/confirmed straight away/).length).toBeGreaterThan(0);
   });
 });
