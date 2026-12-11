@@ -105,19 +105,6 @@ export default function Opportunity() {
                 </button>
               ))}
             </div>
-            <details className="hx-formulas">
-              <summary>Assumptions &amp; calculations</summary>
-              <p>
-                Estimated revenue lost = missed calls per day × calls that convert
-                to customers × average service price × days in the period
-                (daily 1, weekly 7, monthly 30, annually 365).
-              </p>
-              <p>
-                Example inputs are editable assumptions, not Xavelight results.
-                Revenue is not profit and excludes advertising, service, and
-                operating costs.
-              </p>
-            </details>
           </div>
           <div className="hx-calc-result hx-glass" aria-live="polite">
             <div className="hx-result-top">

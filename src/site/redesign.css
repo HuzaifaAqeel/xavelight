@@ -888,3 +888,6 @@ body{font-family:var(--font-body)}
 
 /* Services heading accent: light greenish site green, not dark forest */
 .hx-services-showcase h2 em.hx-light-green{color:#6BBF2A;font-style:normal}
+
+/* Footer wordmark a little larger, scales with viewport (2026-12-12) */
+.hx-footer .hx-footer-wordmark{font-size:clamp(46px,12vw,205px)!important}
