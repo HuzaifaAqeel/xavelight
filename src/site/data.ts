@@ -18,7 +18,6 @@ export const brands: [string, string][] = [
   ["C", "Celestial Spring Real Estate"],
   ["G", "Gemuro"],
   ["P", "Pure Joy"],
-  ["A", "APK Shop"],
   ["E", "Endura Paint"],
   ["G", "Guardian NorthWest"],
   ["T", "Texas Tulsa Connection"],

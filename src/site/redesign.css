@@ -576,81 +576,122 @@ body{font-family:var(--font-body)}
 }
 @media (prefers-reduced-motion:reduce){.hx-service-acc *{transition-duration:.01s!important;transition-delay:0s!important}}
 
-/* Homepage hero revamp: two-column hero with a rotating headline word
-   and a glass orb holding four problem cards, a client-work logo
-   marquee, and a problem section whose slots the cards fly into on
-   scroll. Site colours and type throughout (Inter Tight, heavy
-   uppercase headings), no side borders, background merged into the
-   page. Scoped under .hx-revamp with rv- classes. */
+/* Homepage top: cinematic Earth hero (supplied design, WebGL planet
+   and stars) pulled up behind the floating header so it is embedded
+   in the page, a dark client logo marquee in the same movement, then
+   the light problem section with static cards. Site type throughout
+   (Inter Tight, heavy uppercase headings) and site colours. Scoped
+   under .hx-revamp with rv- classes. */
 .hx-revamp{
-  --rv-cardw:296px;--rv-cardh:356px;
-  position:relative;overflow:clip;color:var(--hx-ink);
+  --rv-dark:#020303;
+  position:relative;overflow:clip;margin-top:-108px;
+  color:var(--hx-ink);background:var(--hx-paper);
   font-family:"Inter Tight","Google Sans",Outfit,sans-serif;
-  background:
-    radial-gradient(ellipse 55% 42% at 82% 6%, color-mix(in srgb,var(--hx-lime) 18%,transparent), transparent 70%),
-    radial-gradient(ellipse 45% 38% at 8% 0%, color-mix(in srgb,var(--hx-soft) 40%,transparent), transparent 70%),
-    var(--hx-paper);
 }
 .hx-revamp .rv-wrap{width:min(1320px,calc(100% - 84px));margin:auto}
-.hx-revamp .rv-hero,.hx-revamp .rv-logos,.hx-revamp .rv-problem{position:relative}
-.hx-revamp .rv-hero .rv-wrap{
-  min-height:700px;display:grid;grid-template-columns:1.02fr .98fr;gap:16px;
-  align-items:center;padding:64px 46px 56px;
+
+/* Earth hero */
+.hx-revamp .rv-hero{
+  isolation:isolate;position:relative;height:760px;min-height:650px;
+  display:flex;justify-content:center;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#111913 0%,#060a08 25%,var(--rv-dark) 65%);
+  color:#f8faf6;
 }
-.hx-revamp .rv-copy{position:relative;z-index:3;padding-right:10px}
+.hx-revamp .rv-space{
+  position:absolute;inset:0;z-index:-3;overflow:hidden;
+  background:radial-gradient(ellipse at 17% 18%,#23332718,transparent 35%),radial-gradient(ellipse at 83% 9%,#25332a13,transparent 44%);
+}
+.hx-revamp .rv-star{
+  position:absolute;border-radius:50%;background:#e6f0e7;opacity:var(--o,.4);
+  animation:rv-twinkle var(--duration,7s) ease-in-out infinite alternate;
+}
+.hx-revamp .rv-star-bright{box-shadow:0 0 5px 1px #e7f6d25c}
+@keyframes rv-twinkle{from{opacity:calc(var(--o,.4)*.48)}to{opacity:var(--o,.4)}}
+.hx-revamp .rv-planet{
+  position:absolute;width:min(1320px,102vw);aspect-ratio:1/.66;
+  top:22px;left:50%;transform:translateX(-50%);z-index:-2;pointer-events:none;
+}
+.hx-revamp .rv-planet canvas{width:100%;height:auto;aspect-ratio:1/.66;display:block;filter:contrast(1.07) saturate(1.08)}
+.hx-revamp .rv-planet-fallback{
+  position:absolute;inset:0;aspect-ratio:1;border-radius:50%;height:auto;
+  background:radial-gradient(ellipse at 50% 1%,#d2efba 0%,#83a063 12%,#2a3528 24%,#040605 45%);
+  box-shadow:0 -10px 55px #c5e66b55,0 0 90px #8acb5d22;z-index:-1;
+}
+.hx-revamp .rv-planet.ready .rv-planet-fallback{display:none}
+.hx-revamp .rv-planet::before{
+  content:"";position:absolute;inset:2.1% 19.1% 31.9% 19.1%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 18%,rgba(213,247,153,.12),rgba(164,233,113,.08) 38%,rgba(120,185,88,.12) 52%,rgba(60,92,43,0) 68%);
+  filter:blur(10px);opacity:.95;
+}
+.hx-revamp .rv-vignette{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 14%,#02030308 28%,#02030330 43%,#020303b8 66%,var(--rv-dark) 92%);
+}
+.hx-revamp .rv-hero-copy{
+  position:relative;align-self:flex-start;width:min(960px,94%);
+  margin-top:248px;animation:rv-enter .95s cubic-bezier(.2,.65,.25,1) both;
+}
+@keyframes rv-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 .hx-revamp .rv-h1{
-  margin:0 0 24px;max-width:680px;font-size:clamp(42px,4.4vw,64px);
-  line-height:.98;letter-spacing:-.04em;font-weight:800;text-transform:uppercase;color:var(--hx-ink);
+  margin:0 auto 22px;font-size:clamp(23px,6.4vw,64px);line-height:1.02;
+  letter-spacing:-.04em;font-weight:800;text-transform:uppercase;color:#f8faf6;
+  text-shadow:0 3px 35px rgba(0,0,0,.65);
 }
-.hx-revamp .rv-h1-line{display:block}
-.hx-revamp .rv-rotator{display:block;position:relative;height:1.02em;width:4.9em;max-width:100%;overflow:hidden;color:var(--hx-forest)}
-.hx-revamp .rv-rotator span{position:absolute;inset:0;opacity:0;transform:translateY(112%);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s;white-space:nowrap}
+.hx-revamp .rv-h1-line{display:block;white-space:nowrap}
+.hx-revamp .rv-rotator{
+  display:inline-block;position:relative;height:1.02em;width:4.8em;
+  overflow:hidden;vertical-align:top;text-align:left;color:var(--hx-lime);
+}
+.hx-revamp .rv-rotator span{position:absolute;left:0;top:0;opacity:0;transform:translateY(112%);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s;white-space:nowrap}
 .hx-revamp .rv-rotator span.active{opacity:1;transform:translateY(0)}
 .hx-revamp .rv-rotator span.out{opacity:0;transform:translateY(-110%)}
-.hx-revamp .rv-lead{margin:0 0 30px;max-width:540px;color:var(--hx-muted);font-size:18px;line-height:1.6;letter-spacing:-.01em}
-.hx-revamp .rv-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hx-revamp .rv-hero-side{position:relative;height:520px;z-index:2}
-.hx-revamp .rv-hero-orb{position:absolute;inset:40px 44px 74px 44px;border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.14));backdrop-filter:blur(3px);border:1px solid color-mix(in srgb,var(--hx-edge) 65%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
-.hx-revamp .rv-hero-orb::before,.hx-revamp .rv-hero-orb::after{content:"";position:absolute;border-radius:50%;filter:blur(20px)}
-.hx-revamp .rv-hero-orb::before{width:320px;height:320px;background:radial-gradient(circle,color-mix(in srgb,var(--hx-lime) 34%,transparent),transparent 70%);left:50%;top:52%;transform:translate(-50%,-50%)}
-.hx-revamp .rv-hero-orb::after{width:160px;height:160px;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);right:55px;top:40px;opacity:.8}
-.hx-revamp .rv-hero-caption{position:absolute;right:8px;bottom:0;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--hx-muted);display:flex;align-items:center;gap:9px}
-.hx-revamp .rv-hero-caption::before{content:"";width:28px;height:1px;background:var(--hx-edge)}
-.hx-revamp .rv-logos .rv-wrap{
-  min-height:104px;display:flex;align-items:center;gap:30px;padding:10px 28px;
+.hx-revamp .rv-lead{
+  margin:0 auto;max-width:590px;color:#b9c2b7;font-size:17px;line-height:1.65;letter-spacing:-.01em;
 }
-.hx-revamp .rv-logo-label{width:175px;flex:none;color:var(--hx-muted);font-size:13px;line-height:1.45}
-.hx-revamp .rv-logo-label b{display:block;color:var(--hx-forest);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.hx-revamp .rv-marquee{overflow:hidden;flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.hx-revamp .rv-track{display:flex;width:max-content;animation:rv-marquee 130s linear infinite}
+.hx-revamp .rv-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:28px}
+.hx-revamp .rv-btn-light{background:#f1f4ef;color:var(--hx-ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.hx-revamp .rv-btn-light:hover{background:#e3edda}
+
+/* Client logo marquee, dark, in the supplied movement */
+.hx-revamp .rv-logos{
+  position:relative;z-index:1;margin-top:-47px;padding:0 0 110px;text-align:center;
+  background:linear-gradient(180deg,transparent,var(--rv-dark) 18%,var(--rv-dark) 72%,var(--hx-paper) 100%);
+  color:#f8faf6;
+}
+.hx-revamp .rv-logo-label{color:#aeb8ad;font-size:15px;letter-spacing:-.01em;margin:0 16px 34px}
+.hx-revamp .rv-logo-label b{color:#f8faf6;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px;margin-right:8px}
+.hx-revamp .rv-marquee{
+  overflow:hidden;width:min(1200px,94%);margin:auto;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.hx-revamp .rv-track{display:flex;width:max-content;animation:rv-marquee 90s linear infinite}
 .hx-revamp .rv-marquee:hover .rv-track{animation-play-state:paused}
-.hx-revamp .rv-logo-group{display:flex;align-items:center;gap:44px;padding-right:44px}
-.hx-revamp .rv-logo-item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.hx-revamp .rv-logo-img{height:26px;width:auto;max-width:110px;object-fit:contain;opacity:.82}
-.hx-revamp .rv-logo-img-only{height:34px;max-width:170px;opacity:.9}
-.hx-revamp .rv-logo-mono{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--hx-forest);color:var(--hx-lime);font-size:13px;font-weight:800;flex:none}
-.hx-revamp .rv-logo-name{color:color-mix(in srgb,var(--hx-ink) 78%,transparent);font-size:17px;font-weight:700;letter-spacing:-.02em}
+.hx-revamp .rv-logo-group{display:flex;align-items:center;gap:64px;padding-right:64px}
+.hx-revamp .rv-logo-item{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.hx-revamp .rv-logo-img{height:32px;width:auto;max-width:160px;object-fit:contain;opacity:.92}
+.hx-revamp .rv-logo-mono{
+  display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;flex:none;
+  background:var(--hx-forest);color:var(--hx-lime);font-size:15px;font-weight:800;
+  box-shadow:inset 0 0 0 1px rgba(218,254,106,.35);
+}
+.hx-revamp .rv-logo-name{color:#c9d1c7;font-size:18px;font-weight:700;letter-spacing:-.02em}
 @keyframes rv-marquee{to{transform:translateX(-50%)}}
-.hx-revamp .rv-problem .rv-wrap{padding:84px 28px 104px}
-.hx-revamp .rv-problem-head{text-align:center;position:relative;z-index:3;pointer-events:none;margin-bottom:40px}
+
+/* Problem section, light, static cards */
+.hx-revamp .rv-problem{position:relative}
+.hx-revamp .rv-problem .rv-wrap{padding:40px 28px 104px}
+.hx-revamp .rv-problem-head{text-align:center;margin-bottom:40px}
 .hx-revamp .rv-kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--hx-forest)}
 .hx-revamp .rv-kicker::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--hx-lime);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hx-forest) 35%,transparent);transform:rotate(45deg)}
 .hx-revamp .rv-h2{margin:14px 0 12px;font-size:clamp(44px,5vw,72px);line-height:.98;letter-spacing:-.04em;font-weight:800;text-transform:uppercase;color:var(--hx-ink)}
 .hx-revamp .rv-problem-head p{margin:0;color:var(--hx-muted);font-size:17px}
 .hx-revamp .rv-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.hx-revamp .rv-slot{aspect-ratio:296/356;border-radius:24px}
-.hx-revamp .rv-closing{position:relative;z-index:2;max-width:860px;margin:48px auto 0;text-align:center;font-size:clamp(23px,2.8vw,36px);line-height:1.3;letter-spacing:-.03em;color:var(--hx-muted);font-weight:500}
-.hx-revamp .rv-closing strong{color:var(--hx-ink);font-weight:800}
-.hx-revamp .rv-closing .rv-fix{background:linear-gradient(transparent 58%, color-mix(in srgb,var(--hx-lime) 65%,transparent) 58%, color-mix(in srgb,var(--hx-lime) 65%,transparent) 92%, transparent 92%)}
-.hx-revamp .rv-card-layer{position:absolute;inset:0;pointer-events:none;z-index:4}
-.hx-revamp .rv-card-layer:not(.ready){visibility:hidden}
 .hx-revamp .rv-problem-card{
-  position:absolute;left:0;top:0;width:var(--rv-cardw);height:var(--rv-cardh);
-  transform-origin:center;will-change:transform;
-  display:flex;flex-direction:column;
+  display:flex;flex-direction:column;height:100%;min-height:356px;
   background:var(--hx-white);border:1px solid var(--hx-border);border-radius:24px;
   padding:14px;overflow:hidden;
-  box-shadow:0 24px 60px rgba(15,61,30,.12),0 8px 18px rgba(15,61,30,.06);
+  box-shadow:0 24px 60px rgba(15,61,30,.10),0 8px 18px rgba(15,61,30,.05);
 }
 .hx-revamp .rv-card-visual{
   position:relative;height:158px;flex:none;border-radius:16px;overflow:hidden;
@@ -687,43 +728,48 @@ body{font-family:var(--font-body)}
 .hx-revamp .rv-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hx-bright)}
 .hx-revamp .rv-card-copy h3{margin:0;font-size:21px;line-height:1.18;letter-spacing:-.02em;font-weight:700;color:var(--hx-ink)}
 .hx-revamp .rv-card-copy p{margin:0;color:var(--hx-muted);font-size:14px;line-height:1.55;letter-spacing:-.01em}
+.hx-revamp .rv-closing{max-width:860px;margin:48px auto 0;text-align:center;font-size:clamp(23px,2.8vw,36px);line-height:1.3;letter-spacing:-.03em;color:var(--hx-muted);font-weight:500}
+.hx-revamp .rv-closing strong{color:var(--hx-ink);font-weight:800}
+.hx-revamp .rv-closing .rv-fix{background:linear-gradient(transparent 58%, color-mix(in srgb,var(--hx-lime) 65%,transparent) 58%, color-mix(in srgb,var(--hx-lime) 65%,transparent) 92%, transparent 92%)}
+
+@media (min-width:1500px){
+  .hx-revamp .rv-planet{width:1350px;top:24px}
+  .hx-revamp .rv-hero{height:805px}
+  .hx-revamp .rv-hero-copy{margin-top:269px}
+}
 @media (max-width:1180px){
   .hx-revamp .rv-wrap{width:calc(100% - 52px)}
-  .hx-revamp .rv-hero .rv-wrap{padding:60px 30px 50px}
-  .hx-revamp .rv-logo-group{gap:34px;padding-right:34px}
+  .hx-revamp .rv-logo-group{gap:48px;padding-right:48px}
 }
 @media (max-width:900px){
   .hx-revamp .rv-wrap{width:calc(100% - 28px)}
-  .hx-revamp .rv-hero .rv-wrap{grid-template-columns:1fr;gap:12px;padding:44px 18px 28px;min-height:0}
-  .hx-revamp .rv-copy{text-align:center;padding-right:0}
-  .hx-revamp .rv-h1{margin:0 auto 18px;font-size:clamp(30px,8.6vw,54px)}
-  .hx-revamp .rv-rotator{margin:0 auto}
-  .hx-revamp .rv-lead{font-size:16px;margin:0 auto 24px}
-  .hx-revamp .rv-actions{justify-content:center}
-  .hx-revamp .rv-hero-side{height:448px;width:min(100%,560px);margin:0 auto}
-  .hx-revamp .rv-hero-orb{inset:28px 24px 64px}
-  .hx-revamp .rv-logos .rv-wrap{padding:14px 14px;min-height:0;flex-direction:column;justify-content:center;gap:12px}
-  .hx-revamp .rv-logo-label{width:auto;text-align:center}
-  .hx-revamp .rv-logo-group{gap:28px;padding-right:28px}
-  .hx-revamp .rv-logo-name{font-size:16px}
-  .hx-revamp .rv-logo-img{height:23px}
-  .hx-revamp .rv-logo-img-only{height:30px;max-width:150px}
-  .hx-revamp .rv-problem .rv-wrap{padding:60px 16px 80px}
   .hx-revamp .rv-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:650px;margin:auto}
+  .hx-revamp .rv-problem .rv-wrap{padding:32px 16px 80px}
+}
+@media (max-width:700px){
+  .hx-revamp{margin-top:-92px}
+  .hx-revamp .rv-hero{height:620px;min-height:0}
+  .hx-revamp .rv-planet{width:155vw;top:70px}
+  .hx-revamp .rv-hero-copy{margin-top:196px;width:94%}
+  .hx-revamp .rv-lead{font-size:15px;line-height:1.55;max-width:360px}
+  .hx-revamp .rv-actions{gap:10px;margin-top:24px}
+  .hx-revamp .rv-logos{margin-top:-24px;padding-bottom:92px}
+  .hx-revamp .rv-logo-label{font-size:13px;margin-bottom:26px}
+  .hx-revamp .rv-logo-group{gap:42px;padding-right:42px}
+  .hx-revamp .rv-logo-img{height:28px;max-width:140px}
+  .hx-revamp .rv-logo-mono{width:28px;height:28px;font-size:13px}
+  .hx-revamp .rv-logo-name{font-size:16px}
+  .hx-revamp .rv-h2{font-size:clamp(36px,10.5vw,52px)}
   .hx-revamp .rv-problem-head p{font-size:15px}
 }
 @media (max-width:460px){
   .hx-revamp .rv-wrap{width:calc(100% - 20px)}
-  .hx-revamp .rv-hero .rv-wrap{padding:36px 12px 20px}
-  .hx-revamp .rv-h1{font-size:clamp(29px,8.6vw,42px)}
-  .hx-revamp .rv-hero-side{height:396px}
-  .hx-revamp .rv-hero-orb{inset:18px 12px 56px;border-radius:28px}
-  .hx-revamp .rv-actions{gap:10px}
   .hx-revamp .rv-actions .hx-button{width:100%}
-  .hx-revamp .rv-h2{font-size:clamp(36px,10.5vw,52px)}
   .hx-revamp .rv-slots{gap:10px}
 }
 @media (prefers-reduced-motion:reduce){
   .hx-revamp .rv-track{animation:none}
+  .hx-revamp .rv-star{animation:none}
   .hx-revamp .rv-rotator span{transition:none}
+  .hx-revamp .rv-hero-copy{animation:none}
 }
