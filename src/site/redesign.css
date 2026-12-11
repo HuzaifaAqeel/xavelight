@@ -1100,3 +1100,6 @@ body{font-family:var(--font-body)}
 .hx-why .hx-eyebrow{color:var(--hx-lime)!important}
 .hx-why .hx-secondary{color:var(--hx-white)!important}
 .hx-why .hx-secondary:hover{color:var(--hx-forest)!important}
+
+/* FAQ heading accent */
+.hx-faq h2 em.hx-greenish{color:#6BBF2A;font-style:normal}
