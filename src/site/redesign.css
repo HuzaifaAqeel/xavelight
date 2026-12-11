@@ -1056,3 +1056,47 @@ body{font-family:var(--font-body)}
   .hx-folder-card{aspect-ratio:3/3.3}
 }
 @media(hover:none){.hx-folder-card:hover .hx-folder-panel{transform:none}}
+
+/* Why Xavelight redesign (2026-12-12): dark green embedded panel in the
+   same family as the sections above, Better together in light green,
+   four alternating greenish and black cards with lime icon chips. */
+.hx-why{background:var(--hx-warm);padding:0 0 110px}
+.hx-why .hx-split{
+  background:linear-gradient(150deg,var(--hx-forest),var(--hx-dark) 75%);
+  border-radius:44px;padding:clamp(44px,6vw,84px);
+  border:1px solid color-mix(in srgb,var(--hx-lime) 24%,transparent);
+  box-shadow:0 30px 70px rgba(11,39,22,.28);
+  align-items:center;
+}
+.hx-why .hx-eyebrow{color:var(--hx-lime)}
+.hx-why h2{color:var(--hx-white)}
+.hx-why h2 em{color:var(--hx-lime);font-style:normal}
+.hx-why .hx-split>div:first-child p{color:color-mix(in srgb,var(--hx-white) 72%,transparent)!important}
+.hx-why .hx-secondary{background:transparent;border-color:color-mix(in srgb,var(--hx-lime) 55%,transparent);color:var(--hx-white)}
+.hx-why .hx-secondary:hover{background:var(--hx-lime);color:var(--hx-forest)}
+.hx-why .hx-advantages{gap:16px}
+.hx-why .hx-advantage{
+  border-radius:28px;padding:30px;min-height:196px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:34px;
+  border:1px solid color-mix(in srgb,var(--hx-lime) 22%,transparent);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.hx-why .hx-advantage:hover{transform:translateY(-6px)}
+.hx-why .hx-advantage:nth-child(1){background:linear-gradient(155deg,#1B6B3A,var(--hx-forest))}
+.hx-why .hx-advantage:nth-child(2){background:linear-gradient(155deg,var(--hx-lime),var(--hx-bright))}
+.hx-why .hx-advantage:nth-child(3){background:linear-gradient(155deg,#171A17,#050505)}
+.hx-why .hx-advantage:nth-child(4){background:linear-gradient(155deg,#124A28,var(--hx-dark))}
+.hx-why .hx-advantage svg{
+  width:46px;height:46px;padding:12px;border-radius:50%;
+  background:color-mix(in srgb,var(--hx-lime) 18%,transparent);color:var(--hx-lime);
+}
+.hx-why .hx-advantage:nth-child(2) svg{background:var(--hx-forest);color:var(--hx-lime)}
+.hx-why .hx-advantage h3{color:var(--hx-white)!important;font-size:23px;line-height:1.25;margin:0}
+.hx-why .hx-advantage:nth-child(2) h3{color:var(--hx-forest)!important}
+@media(max-width:900px){
+  .hx-why .hx-split{border-radius:32px;padding:36px 24px}
+  .hx-why .hx-advantage{min-height:170px;padding:24px}
+}
+.hx-why .hx-eyebrow{color:var(--hx-lime)!important}
+.hx-why .hx-secondary{color:var(--hx-white)!important}
+.hx-why .hx-secondary:hover{color:var(--hx-forest)!important}
