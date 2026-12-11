@@ -47,14 +47,13 @@ describe('Contact requests', () => {
     expect(screen.getByText(/was not sent automatically/)).toBeTruthy();
   });
 
-  it('books calls on Calendly, not through the old in-site request form', () => {
-    expect(contactConfig.bookingUrl).toBe('https://calendly.com/thehexasystems/30min');
+  it('books calls on Cal.com, not through the old in-site request form', () => {
+    expect(contactConfig.bookingUrl).toBe('https://cal.com/xavelight/30min');
     render(<BookingSection embedded />);
-    const widget = document.querySelector('.calendly-inline-widget');
+    const widget = document.querySelector('.hx-cal-host');
     expect(widget).toBeTruthy();
-    expect(widget?.getAttribute('data-url')).toBe('https://calendly.com/thehexasystems/30min');
-    const link = screen.getByRole('link', { name: /Open the booking calendar in Calendly/ });
-    expect(link).toHaveAttribute('href', 'https://calendly.com/thehexasystems/30min');
+    const link = screen.getByRole('link', { name: /Open the booking calendar on Cal.com/ });
+    expect(link).toHaveAttribute('href', 'https://cal.com/xavelight/30min');
     expect(link).toHaveAttribute('target', '_blank');
     // No fake calendar and no booking-request form remain.
     expect(document.querySelector('form')).toBeNull();

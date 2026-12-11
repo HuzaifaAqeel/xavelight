@@ -25,10 +25,10 @@ export const process = [
 // simulate success.
 export const contactConfig = {
   email: 'contact@xavelight.com',
-  // Calendly 30-min event supplied by Huzaifa 2026-11-05. Bookings happen
-  // on Calendly (inline widget in BookingSection); the site no longer
-  // fakes availability or takes booking requests by email.
-  bookingUrl: 'https://calendly.com/thehexasystems/30min',
+  // Cal.com 30-min event supplied by Huzaifa 2026-12-12 (replaces the old
+  // Calendly link). Bookings happen on Cal.com (inline embed in
+  // BookingSection); the site never fakes availability.
+  bookingUrl: 'https://cal.com/xavelight/30min',
 };
 
 export function pageMeta(title: string, description: string, canonical?: string) {

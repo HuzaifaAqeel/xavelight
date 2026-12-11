@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
-import CalendlyEmbed from './CalendlyEmbed';
+import CalEmbed from './CalEmbed';
 
-// Real booking: the Calendly inline widget books the appointment on
-// Calendly itself. The old in-site calendar showed illustrative slots and
+// Real booking: the Cal.com inline embed books the appointment on
+// Cal.com itself. The old in-site calendar showed illustrative slots and
 // took booking requests by email — it never booked anything, so it is gone.
 export default function BookingSection({ embedded = false }: { embedded?: boolean }) {
   return (
@@ -16,8 +16,8 @@ export default function BookingSection({ embedded = false }: { embedded?: boolea
         </header>
 
         <div className="hx-book-panel" data-reveal>
-          <CalendlyEmbed />
-          <p className="hx-book-hint">Your booking is made on Calendly and confirmed straight away — pick a time that works for you.</p>
+          <CalEmbed />
+          <p className="hx-book-hint">Your booking is made on Cal.com and confirmed straight away — pick a time that works for you.</p>
           {!embedded && <Link className="hx-book-alt" to="/contact">Or send us a message <ArrowRight size={15} aria-hidden="true" /></Link>}
         </div>
       </div>

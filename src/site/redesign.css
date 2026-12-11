@@ -455,14 +455,16 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--hx-paper);color:var(-
   .hx-pin-card p{font-size:var(--hx-small-text)}
 }
 
-/* Calendly inline booking widget (2026-11-05): white Calendly card inside
+/* Cal.com inline booking embed (2026-12-12): themed white card inside
    the dark booking panel; fallback link stays readable on the dark panel. */
-.hx-calendly .calendly-inline-widget { border-radius: 18px; overflow: hidden; background: var(--hx-white); }
-.hx-calendly-fallback { text-align: center; color: color-mix(in srgb, var(--hx-white) 65%, transparent); font-size: var(--hx-small-text); margin: 18px 0 0; }
-.hx-calendly-fallback a { font-weight: 700; color: var(--hx-lime); }
-.hx-book-layout .hx-calendly .calendly-inline-widget { border: 1px solid var(--hx-edge); }
-.hx-book-layout .hx-calendly-fallback { color: var(--hx-muted); }
-.hx-book-layout .hx-calendly-fallback a { color: var(--hx-forest); }
+.hx-cal .hx-cal-host { border-radius: 18px; overflow: hidden; background: var(--hx-white); }
+.hx-cal .hx-cal-host iframe { border: 0; }
+.hx-cal-fallback { text-align: center; color: color-mix(in srgb, var(--hx-white) 65%, transparent); font-size: var(--hx-small-text); margin: 18px 0 0; }
+.hx-cal-fallback a { font-weight: 700; color: var(--hx-lime); }
+.hx-book-layout .hx-cal .hx-cal-host { border: 1px solid var(--hx-edge); }
+.hx-book-layout .hx-cal-fallback { color: var(--hx-muted); }
+.hx-book-layout .hx-cal-fallback a { color: var(--hx-forest); }
+@media(max-width:700px){ .hx-cal .hx-cal-host { height: 760px !important; } }
 
 /* Xavelight header mark: the new X logo is square, so the header mark is square too (footer keeps the old tall mark). */
 .hx-header .hx-brand-symbol{width:72px;height:72px}
@@ -867,3 +869,19 @@ body{font-family:var(--font-body)}
   .hx-revamp .rv-hero-copy{animation:none}
   .hx-revamp .rv-row-body,.hx-revamp .rv-row-visual,.hx-revamp .rv-row-icon3d,.hx-revamp .rv-row-toggle,.hx-revamp .rv-row-line{transition:none}
 }
+
+/* Missed-call calculator period toggle (2026-12-12) */
+.hx-calc-periods{display:flex;justify-content:center}
+.hx-calc-periods button{
+  padding:10px 18px;border:1px solid var(--hx-edge);background:var(--hx-white);
+  color:var(--hx-muted);font:inherit;font-size:var(--hx-small-text);font-weight:600;
+  text-transform:capitalize;cursor:pointer;transition:background .25s,color .25s;
+}
+.hx-calc-periods button:first-child{border-radius:12px 0 0 12px}
+.hx-calc-periods button:last-child{border-radius:0 12px 12px 0}
+.hx-calc-periods button + button{border-left:0}
+.hx-calc-periods button:hover{color:var(--hx-forest)}
+.hx-calc-periods button.is-active{background:var(--hx-lime);color:var(--hx-forest);border-color:var(--hx-lime)}
+.hx-calc-field-top>label{display:flex;align-items:center;gap:8px}
+.hx-calc-field-top>label svg{color:var(--hx-forest);flex:none}
+@media(max-width:700px){.hx-calc-periods button{padding:9px 12px}}

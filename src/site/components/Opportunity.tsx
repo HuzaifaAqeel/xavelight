@@ -1,16 +1,144 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { calculateScenario, type Scenario } from '../calculator';
-import { Eyebrow } from './Design';
 import type { CSSProperties } from 'react';
+import { ArrowUpRight, PhoneMissed, Percent, DollarSign } from 'lucide-react';
+import {
+  calculateMissedCalls,
+  PERIOD_LABEL,
+  type CalcPeriod,
+  type MissedCallInput,
+} from '../calculator';
+import { Eyebrow } from './Design';
+
+// Revenue loss calculator: fields and maths from Huzaifa's supplied
+// revenue-rescue-tool (missed calls per day, conversion share, average
+// service price, daily/weekly/monthly/annually), in the site design.
+const PERIODS: CalcPeriod[] = ['daily', 'weekly', 'monthly', 'annually'];
+
+type FieldKey = 'missedPerDay' | 'conversionRate' | 'averagePrice';
+
+const FIELDS: {
+  key: FieldKey;
+  label: string;
+  unit: string;
+  min: number;
+  max: number;
+  step: number;
+  Icon: typeof PhoneMissed;
+}[] = [
+  { key: 'missedPerDay', label: 'Missed Calls Per Day', unit: 'calls', min: 1, max: 50, step: 1, Icon: PhoneMissed },
+  { key: 'conversionRate', label: 'Calls That Convert to Customers', unit: '%', min: 5, max: 80, step: 5, Icon: Percent },
+  { key: 'averagePrice', label: 'Average Service Price', unit: '$', min: 25, max: 2000, step: 25, Icon: DollarSign },
+];
 
 export default function Opportunity() {
-  const [input, setInput] = useState<Scenario>({ leads: 100, bookingRate: 20, scenarioRate: 35, closeRate: 50, jobValue: 500 });
-  const result = calculateScenario(input);
-  const fields: { key: keyof Scenario; label: string; unit: string; max: number; sliderMax: number }[] = [{ key: 'leads', label: 'Monthly leads', unit: 'leads', max: 1000000, sliderMax: 1000 }, { key: 'bookingRate', label: 'Current booking rate', unit: '%', max: 100, sliderMax: 100 }, { key: 'scenarioRate', label: 'Scenario booking rate', unit: '%', max: 100, sliderMax: 100 }, { key: 'closeRate', label: 'Booking-to-customer rate', unit: '%', max: 100, sliderMax: 100 }, { key: 'jobValue', label: 'Average completed job value', unit: '$', max: 10000000, sliderMax: 10000 }];
-  const update = (key: keyof Scenario, value: string, max: number) => setInput(previous => ({ ...previous, [key]: Math.min(max, Math.max(0, Number(value) || 0)) }));
-  return <section className="hx-section hx-calculator"><div className="hx-container"><div className="hx-heading" data-reveal><Eyebrow>THE OPPORTUNITY</Eyebrow><h2>What could better<br /><em>follow-up mean for you?</em></h2><p>A scenario, not a promise. Put your own numbers into the picture.</p></div><div className="hx-calc-layout"><div className="hx-calc-inputs">{fields.map(f => {
-    const sliderMax = Math.max(f.sliderMax, input[f.key]);
-    return <div className="hx-calc-field" key={f.key}><div className="hx-calc-field-top"><label htmlFor={`scenario-${f.key}`}>{f.label}</label><div className="hx-calc-value"><input id={`scenario-${f.key}`} type="number" aria-label={f.label} min={0} max={f.max} value={input[f.key]} onChange={e => update(f.key, e.target.value, f.max)} /><span>{f.unit}</span></div></div><input className="hx-calc-slider" type="range" aria-label={`Adjust ${f.label.toLowerCase()}`} min={0} max={sliderMax} step={1} value={input[f.key]} style={{ '--hx-slider-fill': `${input[f.key] / sliderMax * 100}%` } as CSSProperties} onChange={e => update(f.key, e.target.value, f.max)} /><div className="hx-calc-scale" aria-hidden="true"><span>{f.unit === '$' ? '$0' : '0'}</span><span>{f.unit === '$' ? '$' : ''}{sliderMax.toLocaleString()}{f.unit === '%' ? '%' : f.unit === 'leads' ? ' leads' : ''}</span></div></div>;
-  })}<details className="hx-formulas"><summary>Assumptions & calculations</summary><p>Appointments = monthly leads × booking rate.<br />Additional appointments = scenario − current appointments.<br />Additional customers = additional appointments × booking-to-customer rate.<br />Revenue change = additional customers × average job value.</p><p>Example inputs are editable assumptions, not Xavelight results. Revenue is not profit and excludes advertising, service, and operating costs. Fractional counts are expected averages.</p></details></div><div className="hx-calc-result hx-glass" aria-live="polite"><div className="hx-result-top"><span>ILLUSTRATIVE MONTHLY REVENUE CHANGE</span><ArrowUpRight /></div><strong>{result.revenue.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}</strong><p>From your scenario assumptions.</p><div className="hx-result-stats"><div><b>{result.current.toLocaleString()}</b><span>Current bookings</span></div><div><b>{result.potential.toLocaleString()}</b><span>Scenario bookings</span></div><div><b>{result.additional.toLocaleString()}</b><span>Additional bookings</span></div><div><b>{result.customers.toLocaleString()}</b><span>Additional customers</span></div></div><small>Illustrative estimate only. Actual outcomes vary. This is not a revenue guarantee.</small></div></div></div></section>;
+  const [input, setInput] = useState<MissedCallInput>({
+    missedPerDay: 5,
+    conversionRate: 30,
+    averagePrice: 200,
+    period: 'monthly',
+  });
+  const result = calculateMissedCalls(input);
+
+  const update = (key: FieldKey, value: number, min: number, max: number) =>
+    setInput((previous) => ({
+      ...previous,
+      [key]: Math.min(max, Math.max(min, Number.isFinite(value) ? value : min)),
+    }));
+
+  return (
+    <section className="hx-section hx-calculator">
+      <div className="hx-container">
+        <div className="hx-heading" data-reveal>
+          <Eyebrow>REVENUE LOSS CALCULATOR</Eyebrow>
+          <h2>How much are missed calls<br /><em>costing your business?</em></h2>
+          <p>Put your own numbers in. See what unanswered calls could be costing you.</p>
+        </div>
+        <div className="hx-calc-layout">
+          <div className="hx-calc-inputs">
+            {FIELDS.map((f) => (
+              <div className="hx-calc-field" key={f.key}>
+                <div className="hx-calc-field-top">
+                  <label htmlFor={`missed-${f.key}`}>
+                    <f.Icon size={18} aria-hidden="true" /> {f.label}
+                  </label>
+                  <div className="hx-calc-value">
+                    <input
+                      id={`missed-${f.key}`}
+                      type="number"
+                      aria-label={f.label}
+                      min={f.min}
+                      max={f.max}
+                      step={f.step}
+                      value={input[f.key]}
+                      onChange={(e) => update(f.key, Number(e.target.value), f.min, f.max)}
+                    />
+                    <span>{f.unit}</span>
+                  </div>
+                </div>
+                <input
+                  className="hx-calc-slider"
+                  type="range"
+                  aria-label={`Adjust ${f.label.toLowerCase()}`}
+                  min={f.min}
+                  max={f.max}
+                  step={f.step}
+                  value={input[f.key]}
+                  style={{ '--hx-slider-fill': `${((input[f.key] - f.min) / (f.max - f.min)) * 100}%` } as CSSProperties}
+                  onChange={(e) => update(f.key, Number(e.target.value), f.min, f.max)}
+                />
+                <div className="hx-calc-scale" aria-hidden="true">
+                  <span>{f.unit === '$' ? `$${f.min}` : f.min}</span>
+                  <span>{f.unit === '$' ? `$${f.max.toLocaleString()}` : `${f.max}${f.unit === '%' ? '%' : ''}`}</span>
+                </div>
+              </div>
+            ))}
+            <div className="hx-calc-periods" role="group" aria-label="Period">
+              {PERIODS.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  className={input.period === p ? 'is-active' : ''}
+                  aria-pressed={input.period === p}
+                  onClick={() => setInput((previous) => ({ ...previous, period: p }))}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+            <details className="hx-formulas">
+              <summary>Assumptions &amp; calculations</summary>
+              <p>
+                Estimated revenue lost = missed calls per day × calls that convert
+                to customers × average service price × days in the period
+                (daily 1, weekly 7, monthly 30, annually 365).
+              </p>
+              <p>
+                Example inputs are editable assumptions, not Xavelight results.
+                Revenue is not profit and excludes advertising, service, and
+                operating costs.
+              </p>
+            </details>
+          </div>
+          <div className="hx-calc-result hx-glass" aria-live="polite">
+            <div className="hx-result-top">
+              <span>ESTIMATED REVENUE LOST PER {PERIOD_LABEL[input.period].toUpperCase()}</span>
+              <ArrowUpRight />
+            </div>
+            <strong>
+              {result.revenueLost.toLocaleString('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                maximumFractionDigits: 0,
+              })}
+            </strong>
+            <p>
+              That&rsquo;s {result.missedCalls.toLocaleString()} missed calls per{' '}
+              {PERIOD_LABEL[input.period].toLowerCase()}.
+            </p>
+            <small>Illustrative estimate only. Actual outcomes vary. This is not a revenue guarantee.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
