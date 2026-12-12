@@ -4,7 +4,7 @@
 // (Slack Agent, YouTube Trend Finder, ...) rather than companies, and
 // TheHexaSystem is his own agency, so neither is listed here.
 export const brands: [string, string][] = [
-  ["W", "Wizards Detailing"],
+  ["B", "Brand North"],
   ["C", "Club X"],
   ["D", "DishLens"],
   ["T", "Triminage"],
@@ -140,7 +140,7 @@ export const faqs = [
   {
     question: "What is included in the setup?",
     answer:
-      "Ads built and launched, landing page, AI voice agent, AI follow-up funnel, GoHighLevel setup, and tracking and reporting. One price: $3,500 setup.",
+      "Ads built and launched, landing page, AI voice agent, AI follow-up funnel, GoHighLevel setup, and tracking and reporting.",
   },
   {
     question: "What happens after launch?",

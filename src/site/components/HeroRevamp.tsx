@@ -14,6 +14,7 @@ import { brands as defaultBrands } from '../data';
 // dark strip. Shown before the name; companies without a logo fall
 // back to a monogram tile.
 const LOGOS: Record<string, string> = {
+  'Brand North': '/brand-logos-light/brand-north.png',
   'Club X': '/brand-logos-light/club-x.png',
   DishLens: '/brand-logos-light/dishlens.png',
   Triminage: '/brand-logos-light/triminage.png',
@@ -38,6 +39,7 @@ const LOGOS: Record<string, string> = {
 // Logos that already contain the company's full name: show the logo
 // only, with no name text beside it.
 const LOGO_ONLY = new Set([
+  'Brand North',
   'Buzful',
   'Social Directions Agency',
   'HaloHouse',

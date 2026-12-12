@@ -142,7 +142,7 @@ export default function BookingCalendar() {
   return (
     <div className="hx-bookcal">
       <div className="hx-bookcal-info">
-        <p className="hx-bookcal-brand">Xavelight</p>
+        <p className="hx-bookcal-brand"><img src="/xavelight-logo-trim.png" alt="" aria-hidden="true" />Xavelight</p>
         <h3>Strategy Call</h3>
         <ul>
           <li><Clock3 size={16} aria-hidden="true" /> {lengthInMinutes ? `${lengthInMinutes} min` : '30 min'}</li>
