@@ -1229,3 +1229,13 @@ body{font-family:var(--font-body)}
 @keyframes hx-pre-black-b{0%{opacity:1;transform:none}45%{opacity:1;transform:translate(32%,34%) scale(1.16)}100%{opacity:0;transform:translate(120%,126%) scale(1.4)}}
 @media(max-width:700px){.hx-pre-center{width:min(76vw,340px)}}
 @media(prefers-reduced-motion:reduce){.hx-pre-spark,.hx-pre-beam,.hx-pre-flare,.hx-pre-scan{display:none}}
+
+/* Preloader first paint: overlay covers the site from the first frame,
+   before hydration, so the website never flashes before the animation. */
+html.hx-preloading{overflow:hidden}
+html.hx-preloading .hx-header{backdrop-filter:none;-webkit-backdrop-filter:none}
+html.hx-preloading .rv-star,html.hx-preloading .rv-track{animation-play-state:paused}
+html.hx-pre-skip .hx-pre-overlay{display:none}
+.hx-pre-panel.top{clip-path:var(--clip-a,inset(0 0 50% 0))}
+.hx-pre-panel.bottom{clip-path:var(--clip-b,inset(50% 0 0 0))}
+.hx-pre-overlay{background:#060807}

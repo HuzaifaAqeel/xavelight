@@ -281,8 +281,8 @@ export default function HeroRevamp() {
       });
 
     const resize = () => {
-      const scale = Math.min(window.devicePixelRatio || 1, 2.5);
-      canvas.width = Math.min(4096, Math.round(canvas.clientWidth * scale));
+      const scale = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.min(2560, Math.round(canvas.clientWidth * scale));
       canvas.height = Math.round(canvas.width * 0.66);
       gl.viewport(0, 0, canvas.width, canvas.height);
     };

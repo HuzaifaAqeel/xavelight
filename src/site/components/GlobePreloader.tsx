@@ -121,6 +121,7 @@ export default function GlobePreloader() {
       overlay!.setAttribute('aria-hidden', 'true');
       power(1);
       document.body.style.overflow = '';
+      document.documentElement.classList.remove('hx-preloading');
       try { sessionStorage.setItem('hx-preloader-played', '1'); } catch { /* ignore */ }
     }
     function hitPoint(): [number, number] {
@@ -244,15 +245,15 @@ export default function GlobePreloader() {
       flight!.style.display = 'none';
       flight!.style.opacity = '1';
       green.style.visibility = '';
-      overlay!.classList.remove('active', 'exiting');
-      void overlay!.offsetWidth;
-      overlay!.classList.add('active');
+      if (!overlay!.classList.contains('active')) {
+        overlay!.classList.add('active');
+      }
       geometry();
       overlay!.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       window.scrollTo(0, 0);
       if (reduced.matches) { complete(); return; }
-      timer = window.setTimeout(open, 1510);
+      timer = window.setTimeout(open, Math.max(350, Math.min(1510, 1900 - performance.now())));
     }
 
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && phase !== 'idle') complete(); };
@@ -286,7 +287,7 @@ export default function GlobePreloader() {
 
   return (
     <>
-      <div className="hx-pre-overlay" ref={overlayRef} aria-label="Xavelight introduction" aria-hidden="true">
+      <div className="hx-pre-overlay active" ref={overlayRef} aria-label="Xavelight introduction" aria-hidden="false">
         <div className="hx-pre-panel top" />
         <div className="hx-pre-panel bottom" />
         <div className="hx-pre-stage" aria-hidden="true">
@@ -294,9 +295,9 @@ export default function GlobePreloader() {
             <div className="hx-pre-flare" />
             <div className="hx-pre-beam" />
             <div className="hx-pre-mark">
-              <img className="piece one" src="/preloader-piece-one.png" alt="" draggable={false} />
-              <img className="piece two" src="/preloader-piece-two.png" alt="" draggable={false} />
-              <img className="piece three" src="/preloader-piece-three.png" alt="" draggable={false} />
+              <img className="piece one" src="/preloader-piece-one.png" alt="" draggable={false} fetchPriority="high" />
+              <img className="piece two" src="/preloader-piece-two.png" alt="" draggable={false} fetchPriority="high" />
+              <img className="piece three" src="/preloader-piece-three.png" alt="" draggable={false} fetchPriority="high" />
             </div>
             <div className="hx-pre-scan" />
             {SPARKS.map(([x, y], i) => (

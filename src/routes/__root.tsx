@@ -123,6 +123,11 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <script
           dangerouslySetInnerHTML={{
+            __html: `(function(){try{var played=sessionStorage.getItem("hx-preloader-played")==="1";var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(location.pathname==="/"&&!played&&!reduced){document.documentElement.classList.add("hx-preloading");window.xaveEnergy={charge:-1,x:.08,y:.66};}else{document.documentElement.classList.add("hx-pre-skip");window.xaveEnergy={charge:1,x:.08,y:.66};}}catch(e){window.xaveEnergy={charge:1,x:.08,y:.66};}})();`,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
             __html: `(function(){var k="hx-chunk-reload";function r(){try{var l=+(sessionStorage.getItem(k)||0);if(Date.now()-l<10000)return;sessionStorage.setItem(k,String(Date.now()));}catch(e){}location.reload();}window.addEventListener("vite:preloadError",function(e){e.preventDefault();r();});window.addEventListener("unhandledrejection",function(e){var m=String(e.reason&&e.reason.message||e.reason||"");if(/dynamically imported module|Importing a module script failed/i.test(m))r();});})();`,
           }}
         />
