@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { CTA } from './Design';
 import { useCms } from '../contexts/CmsContext';
 import { brands as defaultBrands } from '../data';
+import GlobePreloader, { getEnergy } from './GlobePreloader';
 
 // White versions of each company's own logo, extracted from their
 // website and converted to black and white, then inverted for the
@@ -113,7 +114,7 @@ function makeStars(): Star[] {
 }
 
 const VERT = `attribute vec2 position;varying vec2 v;void main(){v=position*.5+.5;gl_Position=vec4(position,0.,1.);}`;
-const FRAG = `precision highp float;varying vec2 v;uniform float time;uniform sampler2D earth,cloud;
+const FRAG = `precision highp float;varying vec2 v;uniform float time;uniform sampler2D earth,cloud;uniform float charge;uniform vec2 strikeAt;
 vec2 uv(vec3 n,float a){vec3 p=vec3(n.x,n.y*.9744-n.z*.22495,n.y*.22495+n.z*.9744);return vec2(fract(atan(p.x,p.z)/6.2831853+.5+a),.5-asin(clamp(p.y,-1.,1.))/3.14159265);}
 float cm(float c){return smoothstep(.09,.79,c)*.73;}
 void main(){
@@ -121,9 +122,15 @@ void main(){
  float r=length(xy);
  if(r>1.06){gl_FragColor=vec4(0.);return;}
  float cap=smoothstep(-.24,.78,xy.y-.24*xy.x);
+ float dist=length(xy-strikeAt);
+ float waveFront=charge*2.8;
+ float on=smoothstep(dist-.09,dist+.16,waveFront)*step(0.,charge);
+ float pd=(dist-waveFront)*12.;
+ float pulse=exp(-pd*pd)*step(0.,charge)*(1.-smoothstep(.70,1.,charge));
+ if(charge>=1.){on=1.;pulse=0.;}
  if(r>=1.){
    float halo=(.82*exp(-(r-1.)*250.)+.18*exp(-(r-1.)*52.))*cap;
-   gl_FragColor=vec4(.73,.93,.58,halo);
+   gl_FragColor=vec4(mix(vec3(.46,.49,.52),vec3(.73,.93,.58),on),halo*mix(.20,1.,on)+pulse*.13*cap);
    return;
  }
  vec3 n=vec3(xy,sqrt(max(0.,1.-r*r)));
@@ -149,7 +156,15 @@ void main(){
  vec3 surface=(vec3(.038,.059,.071)+vec3(.82,.90,.72)*q)*(1.-m)*shadow+vec3(.91,.96,.90)*sh*m;
  vec3 col=vec3(.006,.010,.010)+surface*L*vec3(1.09,1.10,1.03)+vec3(.24,.37,.24)*A+vec3(.34,.56,.29)*R;
  col=mix(col,col*vec3(1.0,1.03,.98),.18);
- gl_FragColor=vec4(col,1.-smoothstep(.9982,1.00035,r));
+ // Cold globe: actual rotating texture, neutral light, visible curved longitude/latitude.
+ float lon=atan(n.x,n.z);float lat=asin(clamp(n.y,-1.,1.));
+ float lonLine=1.-smoothstep(.013,.039,abs(sin(lon*9.)));
+ float latLine=1.-smoothstep(.013,.040,abs(sin(lat*9.)));
+ float grid=max(lonLine,latLine);
+ float gray=dot(col,vec3(.299,.587,.114));
+ vec3 cold=vec3(.010,.012,.014)+vec3(gray*.23)+vec3(.095,.105,.115)*grid*(.28+.72*n.z)*(.45+.55*L);
+ vec3 powered=mix(cold,col,on)+vec3(.50,.85,.20)*pulse*.48;
+ gl_FragColor=vec4(powered,1.-smoothstep(.9982,1.00035,r));
 }`;
 
 export default function HeroRevamp() {
@@ -234,6 +249,8 @@ export default function HeroRevamp() {
     gl.enableVertexAttribArray(pos);
     gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
     const timeLoc = gl.getUniformLocation(program, 'time');
+    const chargeLoc = gl.getUniformLocation(program, 'charge');
+    const strikeLoc = gl.getUniformLocation(program, 'strikeAt');
 
     const loadTexture = (src: string, unit: number, name: string) =>
       new Promise<void>((resolve, reject) => {
@@ -274,6 +291,9 @@ export default function HeroRevamp() {
     const render = (now: number) => {
       if (disposed) return;
       gl.uniform1f(timeLoc, reduce ? 0 : (now - start) / 1000);
+      const energy = getEnergy();
+      gl.uniform1f(chargeLoc, energy.charge);
+      gl.uniform2f(strikeLoc, energy.x, energy.y);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (!reduce && visible) raf = requestAnimationFrame(render);
     };
@@ -322,7 +342,8 @@ export default function HeroRevamp() {
 
   return (
     <div className="hx-revamp">
-      <section className="rv-hero" aria-label="Hero">
+      <GlobePreloader />
+      <section className="rv-hero cold" aria-label="Hero" style={{ '--power': 0 } as React.CSSProperties}>
         <div className="rv-space" aria-hidden="true">
           {stars.map((s, i) => (
             <i
@@ -344,7 +365,7 @@ export default function HeroRevamp() {
         </div>
         <div className="rv-planet" ref={planetRef} aria-hidden="true">
           <div className="rv-planet-fallback" />
-          <canvas ref={canvasRef} />
+          <canvas ref={canvasRef} id="hx-globe-canvas" />
         </div>
         <div className="rv-vignette" aria-hidden="true" />
         <div className="rv-hero-copy">
