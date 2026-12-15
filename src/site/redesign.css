@@ -1174,68 +1174,8 @@ body{font-family:var(--font-body)}
 .hx-book-panel .hx-bookcal-side{border-left:0}
 @media(max-width:900px){.hx-book-panel .hx-bookcal-info{border-bottom:0}}
 
-/* Direct Globe Ignition V9 preloader (2026-12-14, supplied file).
-   Old hero design saved on backup/pre-v9-hero-2026-12-14 branch. */
-.hx-revamp .rv-hero.cold{background:radial-gradient(ellipse at 50% 0%,#141619 0%,#090b0d 25%,#050607 65%)}
-.hx-revamp .rv-hero.cold .rv-space{filter:grayscale(1)}
-.hx-revamp .rv-hero .rv-planet::before{opacity:calc(.95 * var(--power,1))}
-.hx-revamp .rv-hero.cold .rv-planet-fallback{background:radial-gradient(ellipse at 50% 0%,#34383c,#101316 35%,#050607 76%);box-shadow:0 0 2px #6f747b;overflow:hidden}
-.hx-pre-overlay{position:fixed;inset:0;z-index:100;isolation:isolate;color:#eaf0e3;overflow:hidden;display:none;pointer-events:none}
-.hx-pre-overlay.active{display:block}
-.hx-pre-panel{position:absolute;background:radial-gradient(ellipse 50vw 50vh at center,#262b28 0%,#151816 45%,#060807 100%);overflow:hidden;inset:calc(-1 * var(--panel-pad,0px));clip-path:var(--shutter-clip);will-change:transform}
-.hx-pre-panel.top{--shutter-clip:var(--clip-a)}
-.hx-pre-panel.bottom{--shutter-clip:var(--clip-b)}
-.hx-pre-panel:after{content:"";position:absolute;left:var(--seam-x);top:var(--seam-y);width:var(--seam-w);height:12px;background:linear-gradient(180deg,#303a32,#080b09 28%,#080b09 72%,#303a32);transform:translate(-50%,-50%) rotate(var(--seam-angle)) scaleX(.12);opacity:0;transform-origin:center;box-shadow:0 0 18px #0008}
-.hx-pre-overlay.active.exiting .hx-pre-panel:after{animation:hx-pre-seam .29s cubic-bezier(.4,0,.3,1) both}
-.hx-pre-overlay.active.exiting .hx-pre-panel.top{animation:hx-pre-shutter-a .90s .15s cubic-bezier(.64,0,.25,1) both}
-.hx-pre-overlay.active.exiting .hx-pre-panel.bottom{animation:hx-pre-shutter-b .90s .15s cubic-bezier(.64,0,.25,1) both}
-.hx-pre-stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1000px;overflow:hidden}
-.hx-pre-overlay.active.exiting .hx-pre-stage{overflow:visible}
-.hx-pre-center{position:relative;width:min(74vw,390px);aspect-ratio:1;display:grid;place-items:center;transform:translateY(-18px)}
-.hx-pre-mark{width:100%;height:100%;position:absolute;inset:0;filter:drop-shadow(0 0 16px #d1e6b322)}
-.hx-pre-overlay.active.exiting .hx-pre-mark{filter:none}
-.hx-pre-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.hx-pre-mark .piece{will-change:transform,opacity,filter}
-.hx-pre-overlay.active .piece.one{animation:hx-pre-piece1 .78s .18s cubic-bezier(.22,1,.36,1) both}
-.hx-pre-overlay.active .piece.two{animation:hx-pre-piece2 .65s .33s cubic-bezier(.22,1,.36,1) both}
-.hx-pre-overlay.active .piece.three{animation:hx-pre-piece3 .78s .18s cubic-bezier(.22,1,.36,1) both}
-.hx-pre-overlay.active.exiting .piece.one{animation:hx-pre-black-a .85s .05s cubic-bezier(.55,0,.30,1) both}
-.hx-pre-overlay.active.exiting .piece.three{animation:hx-pre-black-b .85s .05s cubic-bezier(.55,0,.30,1) both}
-.hx-pre-flare{position:absolute;inset:-55%;pointer-events:none;background:radial-gradient(ellipse at center,#d7ff9c33 0%,#b9ff6620 9%,transparent 44%);opacity:0;mix-blend-mode:screen}
-.hx-pre-overlay.active .hx-pre-flare{animation:hx-pre-flare .85s .48s both}
-.hx-pre-overlay.active.exiting .hx-pre-flare{display:none}
-.hx-pre-beam{position:absolute;width:110%;height:2px;background:linear-gradient(90deg,transparent,#b6ed37 35%,#f3ffdb 50%,#b6ed37 65%,transparent);box-shadow:0 0 17px #b0f444;transform:rotate(-45deg) scaleX(0);opacity:0}
-.hx-pre-overlay.active .hx-pre-beam{animation:hx-pre-beam .65s .04s both}
-.hx-pre-overlay.active.exiting .hx-pre-beam{display:none}
-.hx-pre-scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 38%,#e5ffb938 49%,transparent 60%);mix-blend-mode:screen;opacity:0;transform:translateX(-100%);-webkit-mask-image:radial-gradient(ellipse,#000,transparent 75%);mask-image:radial-gradient(ellipse,#000,transparent 75%)}
-.hx-pre-overlay.active .hx-pre-scan{animation:hx-pre-scan .73s .65s both}
-.hx-pre-overlay.active.exiting .hx-pre-scan{display:none}
-.hx-pre-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#deff9f;box-shadow:0 0 10px #b8ff4d;left:50%;top:50%;opacity:0;pointer-events:none}
-.hx-pre-overlay.active .hx-pre-spark{animation:hx-pre-spark .75s .4s cubic-bezier(.22,1,.36,1) both}
-.hx-pre-overlay.active.exiting .hx-pre-spark{display:none}
-.hx-pre-flight{position:fixed;z-index:110;pointer-events:none;display:none;will-change:transform;transform-origin:center;object-fit:contain}
-.hx-pre-impact{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:109;display:none}
-@keyframes hx-pre-beam{0%{opacity:0;transform:rotate(-45deg) scaleX(0)}35%{opacity:1}80%{opacity:.8;transform:rotate(-45deg) scaleX(1.35)}100%{opacity:0;transform:rotate(-45deg) scaleX(1.6)}}
-@keyframes hx-pre-piece1{from{opacity:0;transform:translate(-28%,-25%) rotate(-13deg) scale(.84);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes hx-pre-piece3{from{opacity:0;transform:translate(28%,25%) rotate(13deg) scale(.84);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes hx-pre-piece2{0%{opacity:0;transform:translate(32%,-31%) scale(1.22);filter:brightness(2) blur(7px)}60%{opacity:1;filter:brightness(1.65)}100%{opacity:1;transform:none;filter:none}}
-@keyframes hx-pre-flare{0%,100%{opacity:0}35%{opacity:1}}
-@keyframes hx-pre-scan{0%{opacity:0;transform:translateX(-100%)}30%{opacity:1}100%{opacity:0;transform:translateX(100%)}}
-@keyframes hx-pre-spark{0%{opacity:0;transform:translate(0,0) scale(0)}20%{opacity:.85}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.1)}}
-@keyframes hx-pre-seam{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--seam-angle)) scaleX(.13)}100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--seam-angle)) scaleX(1)}}
-@keyframes hx-pre-shutter-a{to{transform:translate(var(--shutter-dx),var(--shutter-dy))}}
-@keyframes hx-pre-shutter-b{to{transform:translate(calc(-1 * var(--shutter-dx)),calc(-1 * var(--shutter-dy)))}}
-@keyframes hx-pre-black-a{0%{opacity:1;transform:none}45%{opacity:1;transform:translate(-32%,-34%) scale(1.16)}100%{opacity:0;transform:translate(-120%,-126%) scale(1.4)}}
-@keyframes hx-pre-black-b{0%{opacity:1;transform:none}45%{opacity:1;transform:translate(32%,34%) scale(1.16)}100%{opacity:0;transform:translate(120%,126%) scale(1.4)}}
-@media(max-width:700px){.hx-pre-center{width:min(76vw,340px)}}
-@media(prefers-reduced-motion:reduce){.hx-pre-spark,.hx-pre-beam,.hx-pre-flare,.hx-pre-scan{display:none}}
-
-/* Preloader first paint: overlay covers the site from the first frame,
-   before hydration, so the website never flashes before the animation. */
-html.hx-preloading{overflow:hidden}
-html.hx-preloading .hx-header{backdrop-filter:none;-webkit-backdrop-filter:none}
-html.hx-preloading .rv-star,html.hx-preloading .rv-track{animation-play-state:paused}
-html.hx-pre-skip .hx-pre-overlay{display:none}
-.hx-pre-panel.top{clip-path:var(--clip-a,inset(0 0 50% 0))}
-.hx-pre-panel.bottom{clip-path:var(--clip-b,inset(50% 0 0 0))}
-.hx-pre-overlay{background:#060807}
+/* Smoothness pass 2026-12-15 (preloader removed, previous hero restored):
+   compositor hints so marquee/stars/accordion animate without repaint. */
+.hx-revamp .rv-track{will-change:transform}
+.hx-revamp .rv-star{will-change:opacity}
+.hx-revamp .rv-planet{will-change:transform}
